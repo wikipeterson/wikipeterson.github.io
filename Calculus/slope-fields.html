@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slope Fields — Wikipeterson</title>
+<meta name="description" content="A self-paced AP Calculus lesson on slope fields: compute slopes by hand, read a field, match fields to equations, find solution curves, and check solutions with algebra.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://wikipeterson.org/Calculus/slope-fields">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1410;
+  --paper:  #f5f0e8;
+  --cream:  #ede7d9;
+  --sepia:  #8b6f47;
+  --red:    #7A1518;
+  --red2:   #B31B1B;
+  --gold:   #F0B429;
+  --gold2:  #F5C842;
+  --line:   rgba(139,111,71,0.22);
+  --shadow: rgba(26,20,16,0.10);
+  /* names used by the drawing code */
+  --panel:  #ffffff;
+  --mute:   #8b6f47;
+  --seg:    #1a1410;
+  --acc:    #7A1518;
+  --c2:     #1f5f8b;
+  --c3:     #b07a12;
+  --ok:     #2d6a4f;
+  --bad:    #B31B1B;
+  --grid:   #e6dfd1;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+
+/* ── MASTHEAD ── */
+.masthead { background: var(--red); color: var(--paper); text-align: center; padding: 22px 20px 18px; position: relative; overflow: hidden; }
+.masthead::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,0,0,0.04) 60px,rgba(0,0,0,0.04) 61px); }
+.masthead::after  { content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold)); }
+.home-btn { position:absolute; top:10px; left:12px; z-index:10; display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); border-radius:6px; padding:5px 10px; color:rgba(255,255,255,0.85); font-family:'Source Serif 4',Georgia,serif; font-size:0.75rem; text-decoration:none; letter-spacing:.05em; transition:background .18s; }
+.home-btn:hover { background:rgba(255,255,255,0.22); color:#fff; }
+.masthead-rule        { height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto 10px; width:160px; }
+.masthead-wordmark    { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900; letter-spacing:0.02em; line-height:1.1; position:relative; }
+.masthead-topic       { font-size:clamp(0.82rem,2vw,1rem); letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,240,232,0.82); margin-top:6px; font-weight:300; position:relative; }
+.masthead-brand       { font-family:'Playfair Display',serif; font-size:clamp(0.82rem,2vw,1rem); font-weight:700; letter-spacing:0.08em; color:var(--gold2); margin-top:8px; position:relative; }
+.masthead-rule-bottom { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:10px auto 0; width:160px; }
+
+/* ── DOCUMENT ── */
+.doc { max-width: 1000px; margin: 0 auto; padding: 40px 24px 100px; }
+.section { margin-bottom: 64px; }
+.section-title { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700; color:var(--ink); padding-bottom:10px; border-bottom:2px solid var(--red); margin-bottom:22px; scroll-margin-top:20px; }
+.tag { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--sepia); margin-bottom:6px; }
+h3 { font-family:'Playfair Display',serif; font-size:1.12rem; font-weight:700; color:var(--red); line-height:1.3; margin:0 0 12px; }
+p { font-size:1.02rem; line-height:1.8; margin-bottom:14px; }
+.lead { max-width:72ch; }
+b, strong { font-weight:600; }
+.m { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:1.06em; white-space:nowrap; }
+a { color: var(--red); }
+
+.card { background:#fff; border-radius:10px; border-top:4px solid var(--red); box-shadow:0 4px 20px var(--shadow); padding:22px 24px; }
+.card.plain { border-top:1px solid var(--line); border:1px solid var(--line); box-shadow:0 2px 12px var(--shadow); }
+
+canvas { display:block; width:100%; aspect-ratio:1; border-radius:6px; background:#fff; }
+
+/* buttons */
+button { font-family:'Source Serif 4',Georgia,serif; font-size:0.95rem; font-weight:600; min-height:44px; padding:0 18px; border-radius:8px; border:1.5px solid var(--line); background:var(--cream); color:var(--ink); cursor:pointer; transition:border-color .15s, background .15s; }
+button:hover:not(:disabled) { border-color:var(--gold); background:#fdf6e3; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+button.go { background:var(--red); border-color:var(--red); color:#fff; }
+button.go:hover { background:var(--red2); border-color:var(--red2); }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+/* feedback */
+.fb { margin-top:14px; padding:12px 16px; border-radius:8px; border-left:4px solid var(--line); background:var(--cream); font-size:0.98rem; line-height:1.7; }
+.fb.y { border-color:var(--ok); background:#e3f1e8; }
+.fb.n { border-color:var(--bad); background:#fbe9e7; }
+.fb:empty { display:none; }
+
+/* ── INTRO / HERO ── */
+.intro { display:grid; gap:28px; grid-template-columns:minmax(0,1fr); align-items:center; margin-bottom:56px; }
+@media(min-width:880px){ .intro { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.chips button { font-style:italic; font-size:1.05rem; padding:0 14px; }
+.chips button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:#fff; }
+.hint { font-size:0.9rem; color:var(--sepia); }
+.toc { background:#fff; border-left:4px solid var(--gold); border-radius:2px; padding:18px 22px; margin-top:22px; box-shadow:0 2px 12px var(--shadow); }
+.toc h2 { font-family:'Playfair Display',serif; font-size:0.8rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--sepia); margin-bottom:10px; }
+.toc ol { padding-left:20px; }
+.toc li { margin-bottom:4px; font-size:0.95rem; }
+.toc a { color:var(--red); text-decoration:none; }
+.toc a:hover { color:var(--gold); }
+
+/* ── PART 1 ── */
+.two { display:grid; gap:24px; grid-template-columns:minmax(0,1fr); }
+@media(min-width:860px){ .two { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); } }
+.slopes { display:grid; gap:10px; margin:14px 0; }
+.slopes label { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.slopes input { width:84px; min-height:44px; font:1rem 'Source Serif 4',Georgia,serif; padding:0 10px; border-radius:6px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); }
+.slopes .r { font-weight:700; }
+.caption { margin:12px 0 0; color:var(--sepia); font-size:0.92rem; line-height:1.6; }
+
+/* ── PART 2 ── */
+.rules { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); margin-top:20px; }
+.rules div { padding:14px 18px; border-radius:8px; background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold); font-size:0.98rem; line-height:1.7; }
+.rules b { display:block; font-family:'Playfair Display',serif; color:var(--red); margin-bottom:4px; }
+.clues { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); margin-top:24px; }
+.clues figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; box-shadow:0 2px 10px var(--shadow); }
+.clues figcaption { margin-top:10px; font-size:0.93rem; line-height:1.6; }
+
+/* ── QUIZ PARTS ── */
+.quiz { display:grid; gap:24px; grid-template-columns:minmax(0,1fr); }
+@media(min-width:860px){ .quiz { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; } }
+.opts { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.opts button { min-height:56px; font-style:italic; font-size:1.08rem; font-weight:400; text-align:left; }
+.opts button.y { border-color:var(--ok); background:#d1fae5; }
+.opts button.n { border-color:var(--bad); background:#fee2e2; }
+.opts button:disabled { cursor:default; opacity:1; color:var(--ink); }
+.score { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:4px 0 16px; color:var(--sepia); font-size:0.95rem; }
+.score b { font-family:'Playfair Display',serif; font-weight:900; font-size:1.7rem; color:var(--red); }
+.bar { height:8px; border-radius:99px; background:var(--cream); border:1px solid var(--line); flex:1 1 160px; overflow:hidden; }
+.bar i { display:block; height:100%; background:linear-gradient(90deg,var(--red),var(--gold)); width:0; transition:width .4s ease; }
+.key { display:flex; gap:14px; flex-wrap:wrap; margin:8px 0 14px; font-weight:700; }
+.key span::before { content:""; display:inline-block; width:18px; height:4px; border-radius:2px; background:currentColor; vertical-align:middle; margin-right:6px; }
+
+/* ── PART 5 ── */
+.alg { display:grid; gap:22px; margin-top:18px; }
+.aq { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+@media(min-width:760px){ .aq { grid-template-columns:minmax(0,260px) minmax(0,1fr); } }
+.aq canvas { max-width:300px; }
+
+/* ── PROGRESS ── */
+.done .card { border-top-color:var(--gold); }
+.tally { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); margin:6px 0 16px; }
+.tally div { padding:14px; border-radius:8px; background:var(--cream); border:1px solid var(--line); text-align:center; font-size:0.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--sepia); }
+.tally b { display:block; font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; color:var(--ink); letter-spacing:0; text-transform:none; }
+.tally .met { background:#d1fae5; border-color:var(--ok); }
+.tally .met b { color:var(--ok); }
+.links { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); margin-top:16px; }
+.links a { display:block; padding:18px 20px; border-radius:6px; background:#fff; border-top:4px solid var(--red); box-shadow:0 3px 16px var(--shadow); color:var(--ink); text-decoration:none; font-family:'Playfair Display',serif; font-weight:700; font-size:1.1rem; transition:transform .18s, border-top-color .18s; }
+.links a:hover { transform:translateY(-3px); border-top-color:var(--gold); }
+.links small { display:block; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:0.9rem; color:var(--sepia); margin-top:4px; }
+
+/* ── FOOTER ── */
+.site-footer { margin-top:60px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:0.72rem; letter-spacing:0.1em; color:var(--sepia); font-style:italic; }
+.footer-rule { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); width:80px; margin:0 auto 12px; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--red); border-radius:3px; }
+@media (max-width:560px){ .doc { padding:28px 14px 80px; } .card { padding:18px 16px; } }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <a class="home-btn" href="https://wikipeterson.org/Calculus/">&#8592; Home</a>
+  <div class="masthead-rule"></div>
+  <div class="masthead-wordmark">Slope Fields</div>
+  <div class="masthead-topic">A Self-Paced Lesson for AP Calculus</div>
+  <div class="masthead-brand">Wikipeterson Math</div>
+  <div class="masthead-rule-bottom"></div>
+</div>
+
+<div class="doc">
+
+  <div class="intro">
+    <div>
+      <p class="lead">A slope field is a picture of a differential equation. At each point, a tiny segment shows the slope <span class="m">dy/dx</span> that a solution curve must have if it passes through there. Pick an equation, then <b>tap the field</b> to drop solution curves and watch them follow the segments.</p>
+      <div class="chips" id="heroEq" role="group" aria-label="Choose an equation"></div>
+      <div class="btn-row"><button id="heroClear">Clear curves</button><span class="hint">Showing <span class="m" id="heroLbl"></span></span></div>
+      <div class="toc">
+        <h2>The lesson</h2>
+        <ol>
+          <li><a href="#p1">Compute slopes by hand</a></li>
+          <li><a href="#p2">Learn the clues for reading a field</a></li>
+          <li><a href="#p3">Match fields to equations</a></li>
+          <li><a href="#p4">Find solution curves on a field</a></li>
+          <li><a href="#p5">Check solutions with algebra</a>, then <a href="#progress">practice on Khan Academy</a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="card"><canvas id="hero" aria-label="Interactive slope field. Tap to draw a solution curve."></canvas></div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="section">
+    <span class="tag">Part 1 · about 8 minutes</span>
+    <div class="section-title" id="p1">A slope field is just a lot of slope calculations</div>
+    <div class="two">
+      <div>
+        <p>Take the differential equation <span class="m">dy/dx = x − y</span>. To build its slope field, plug each point <span class="m">(x, y)</span> into the right side. That number is the slope of the little segment drawn at that point.</p>
+        <p><b>Example:</b> at <span class="m">(3, 1)</span>, the slope is <span class="m">3 − 1 = 2</span>, so you draw a short segment rising 2 for every 1 across. At <span class="m">(1, 1)</span> the slope is 0, so the segment is flat.</p>
+        <div class="card">
+          <h3>Your turn: find the slope at each point for <span class="m">dy/dx = x − y</span></h3>
+          <div class="slopes" id="slopeQs"></div>
+          <div class="btn-row"><button class="go" id="slopeCheck">Check my slopes</button><button id="slopeAll">Show the whole field</button></div>
+          <div class="fb" id="slopeFb"></div>
+        </div>
+      </div>
+      <div class="card plain"><canvas id="build" aria-label="Segments for the slopes you got right"></canvas><p class="caption">Each slope you get right gets drawn here. After all five, reveal the whole field and notice that the segments are flat along the line <span class="m">y = x</span>.</p></div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="section">
+    <span class="tag">Part 2 · about 7 minutes</span>
+    <div class="section-title" id="p2">Four clues that identify any slope field</div>
+    <p class="lead">You will rarely need to calculate a slope to match a field to its equation. Look at the field and ask these questions.</p>
+    <div class="rules">
+      <div><b>1. Does it depend only on x?</b>If every vertical column looks identical as you move up and down, the equation has no <span class="m">y</span> in it, like <span class="m">dy/dx = x</span> or <span class="m">x²</span>.</div>
+      <div><b>2. Does it depend only on y?</b>If every horizontal row looks identical as you move left and right, the equation has no <span class="m">x</span>, like <span class="m">dy/dx = y</span> or <span class="m">1 − y</span>.</div>
+      <div><b>3. Where is it flat?</b>Set the right side equal to 0. For <span class="m">x + y</span>, the flat segments sit on the line <span class="m">y = −x</span>. For <span class="m">xy</span>, they sit on both axes.</div>
+      <div><b>4. What is the sign?</b>Test one easy point, like <span class="m">(1, 1)</span> or <span class="m">(1, −1)</span>. Positive means uphill, negative means downhill. Vertical segments mean dividing by zero.</div>
+    </div>
+    <div class="clues">
+      <figure><canvas id="cl1"></canvas><figcaption><span class="m">dy/dx = x</span>: the columns match. It is flat on the y-axis, uphill on the right, downhill on the left.</figcaption></figure>
+      <figure><canvas id="cl2"></canvas><figcaption><span class="m">dy/dx = y</span>: the rows match. It is flat on the x-axis, uphill above it, downhill below.</figcaption></figure>
+      <figure><canvas id="cl3"></canvas><figcaption><span class="m">dy/dx = x + y</span>: neither rows nor columns match. It is flat along <span class="m">y = −x</span>, and segments are parallel along each line <span class="m">x + y = c</span>.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="section">
+    <span class="tag">Part 3 · about 12 minutes · goal: 6 correct</span>
+    <div class="section-title" id="p3">Match the slope field to its equation</div>
+    <div class="score"><span><b id="mR">0</b> correct of <span id="mT">0</span> tried</span><div class="bar"><i id="mBar"></i></div></div>
+    <div class="quiz">
+      <div class="card plain"><canvas id="match" aria-label="Slope field to identify"></canvas></div>
+      <div class="card">
+        <h3>Which differential equation made this slope field?</h3>
+        <div class="opts" id="mOpts"></div>
+        <div class="fb" id="mFb"></div>
+        <button class="go" id="mNext" style="margin-top:14px">Next field</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="section">
+    <span class="tag">Part 4 · about 10 minutes · goal: 4 correct</span>
+    <div class="section-title" id="p4">A solution curve follows the segments everywhere</div>
+    <p class="lead">A solution curve is tangent to every segment it passes through, like a leaf floating on the current. A curve that cuts across the segments anywhere is <b>not</b> a solution, even if it starts at the right point with the right slope. Three curves below all pass through point <b>P</b>. Only one is a solution.</p>
+    <div class="score"><span><b id="cR">0</b> correct of <span id="cT">0</span> tried</span><div class="bar"><i id="cBar"></i></div></div>
+    <div class="quiz">
+      <div class="card plain"><canvas id="curve" aria-label="Slope field with three candidate curves"></canvas></div>
+      <div class="card">
+        <h3>Which curve is the solution through P for <span class="m" id="cEq"></span>?</h3>
+        <div class="key" id="cKey"></div>
+        <div class="opts" id="cOpts" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+        <div class="fb" id="cFb"></div>
+        <button class="go" id="cNext" style="margin-top:14px">Next problem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 5 -->
+  <div class="section">
+    <span class="tag">Part 5 · about 10 minutes · goal: all 6</span>
+    <div class="section-title" id="p5">Check a solution with algebra: differentiate and substitute</div>
+    <p class="lead">To test whether <span class="m">y = g(x)</span> solves a differential equation, find <span class="m">dy/dx</span> from <span class="m">g</span>, then plug <span class="m">y = g(x)</span> into the right side. If both sides match for every <span class="m">x</span>, it is a solution. When you answer, the correct curve appears on the field so you can see it follow the segments.</p>
+    <div class="alg" id="alg"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="section done">
+    <div class="section-title" id="progress">Your progress</div>
+    <div class="card">
+      <div class="tally">
+        <div id="t1"><b>0/5</b>Part 1: slopes by hand</div>
+        <div id="t3"><b>0/6</b>Part 3: fields matched</div>
+        <div id="t4"><b>0/4</b>Part 4: solution curves</div>
+        <div id="t5"><b>0/6</b>Part 5: algebra checks</div>
+      </div>
+      <p id="doneMsg" style="margin:0;font-weight:600"></p>
+    </div>
+    <h3 style="margin-top:32px">Now practice on Khan Academy</h3>
+    <div class="links">
+      <a href="https://www.khanacademy.org/math/ap-calculus-ab/ab-differential-equations-new/ab-7-3/e/slope-fields" target="_blank" rel="noopener">Slope fields &amp; equations<small>Uses the clues from Parts 1–3</small></a>
+      <a href="https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new/bc-7-4/e/slope-fields-and-solutions" target="_blank" rel="noopener">Slope fields &amp; solutions<small>Uses Parts 4 and 5</small></a>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <div class="footer-rule"></div>
+    wikipeterson.org
+  </div>
+
+</div>
+
+<script>
+{
+const R=4;
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const cs=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const div=(p,q)=>q===0?(p===0?NaN:Infinity):p/q;
+const B=[
+ {t:'x',f:(x,y)=>x,c:'Slopes depend only on x, so every vertical column looks the same. It is flat on the y-axis, uphill on the right and downhill on the left.'},
+ {t:'−x',f:(x,y)=>-x,c:'Slopes depend only on x, so the columns match. It is flat on the y-axis, downhill on the right and uphill on the left.'},
+ {t:'y',f:(x,y)=>y,c:'Slopes depend only on y, so every row looks the same. It is flat on the x-axis, uphill above it and downhill below it.'},
+ {t:'−y',f:(x,y)=>-y,c:'Slopes depend only on y, so the rows match. It is flat on the x-axis, downhill above it and uphill below it.'},
+ {t:'x + y',f:(x,y)=>x+y,c:'It is flat along the line y = −x, and the segments are parallel along every line x + y = c. Slopes are steep and positive in the upper right.'},
+ {t:'x − y',f:(x,y)=>x-y,c:'It is flat along the line y = x, positive below that line and negative above it.'},
+ {t:'y − x',f:(x,y)=>y-x,c:'It is flat along the line y = x, positive above that line and negative below it.'},
+ {t:'xy',f:(x,y)=>x*y,c:'It is flat on both axes, positive in quadrants I and III and negative in quadrants II and IV.'},
+ {t:'−x/y',f:(x,y)=>div(-x,y),c:'It is flat on the y-axis and vertical on the x-axis. The segments wrap around the origin like circles.'},
+ {t:'x/y',f:(x,y)=>div(x,y),c:'It is flat on the y-axis and vertical on the x-axis, positive in quadrants I and III. The segments trace hyperbolas that open away from the origin.'},
+ {t:'x²',f:(x,y)=>x*x,c:'Slopes are never negative and depend only on x. It is flat only on the y-axis and gets steeper as you move left or right.'},
+ {t:'1 − y',f:(x,y)=>1-y,c:'Slopes depend only on y. It is flat along the line y = 1, positive below it and negative above it, so solutions level off toward y = 1.'}
+];
+const lbl=s=>'dy/dx = '+s;
+
+/* drawing */
+const views=[];
+const ro=new ResizeObserver(es=>{for(const e of es){const v=views.find(v=>v.cv===e.target);if(v)draw(v)}});
+function view(id,o){const v={cv:document.getElementById(id),f:null,only:null,curves:[],marks:[],step:.5,...o};views.push(v);ro.observe(v.cv);return v}
+function draw(v){
+ const cv=v.cv,w=cv.clientWidth;if(!w)return;const d=devicePixelRatio||1;
+ cv.width=w*d;cv.height=w*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,w);
+ const span=2*R+.8,X=x=>(x+R+.4)/span*w,Y=y=>w-(y+R+.4)/span*w,u=w/span;
+ const line=cs('--grid'),mute=cs('--mute'),seg=cs('--seg');
+ c.lineWidth=1;c.strokeStyle=line;
+ for(let i=-R;i<=R;i++){c.beginPath();c.moveTo(X(i),Y(-R-.4));c.lineTo(X(i),Y(R+.4));c.moveTo(X(-R-.4),Y(i));c.lineTo(X(R+.4),Y(i));c.stroke()}
+ c.strokeStyle=mute;c.lineWidth=1.5;c.beginPath();c.moveTo(X(0),0);c.lineTo(X(0),w);c.moveTo(0,Y(0));c.lineTo(w,Y(0));c.stroke();
+ c.fillStyle=mute;c.font=`${w<340?11:12}px "Source Serif 4",Georgia,serif`;c.textAlign='center';c.textBaseline='top';
+ for(let i=-R;i<=R;i+=2)if(i){c.fillText(i,X(i),Y(0)+3);c.textAlign='right';c.textBaseline='middle';c.fillText(i,X(0)-4,Y(i));c.textAlign='center';c.textBaseline='top'}
+ if(v.f||v.only){
+  c.strokeStyle=seg;c.lineWidth=w<340?1.4:1.8;c.lineCap='round';
+  const pts=v.only||[];if(!v.only)for(let x=-R;x<=R+1e-9;x+=v.step)for(let y=-R;y<=R+1e-9;y+=v.step)pts.push([x,y]);
+  const L=v.step*.36*u*(v.only?1.6:1);
+  c.beginPath();
+  for(const[x,y]of pts){const m=v.f(x,y);if(Number.isNaN(m))continue;let a=isFinite(m)?1/Math.hypot(1,m):0,b=isFinite(m)?m/Math.hypot(1,m):1;c.moveTo(X(x)-a*L,Y(y)+b*L);c.lineTo(X(x)+a*L,Y(y)-b*L)}
+  c.stroke();
+ }
+ c.save();c.beginPath();c.rect(0,0,w,w);c.clip();
+ for(const k of v.curves){c.strokeStyle=cs(k.col);c.lineWidth=w<340?2.6:3.2;c.lineJoin='round';c.beginPath();let pen=false;for(const p of k.pts){if(!p){pen=false;continue}pen?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]));pen=true}c.stroke()}
+ for(const m of v.marks){c.fillStyle=cs('--acc');c.beginPath();c.arc(X(m.x),Y(m.y),5.5,0,7);c.fill();c.strokeStyle=cs('--panel');c.lineWidth=2;c.stroke();if(m.t){c.fillStyle=cs('--ink');c.font='700 15px "Playfair Display",serif';c.textAlign='left';c.textBaseline='bottom';c.fillText(m.t,X(m.x)+8,Y(m.y)-4)}}
+ c.restore();
+}
+const redrawAll=()=>views.forEach(draw);
+document.fonts&&document.fonts.ready.then(redrawAll);
+
+/* solution tracing, arclength midpoint method */
+function dir(f,x,y,p,s){const m=f(x,y);if(Number.isNaN(m))return null;let d=isFinite(m)?[1/Math.hypot(1,m),m/Math.hypot(1,m)]:[0,1];if(p){if(d[0]*p[0]+d[1]*p[1]<0)d=[-d[0],-d[1]]}else if(s<0)d=[-d[0],-d[1]];return d}
+function trace(f,x0,y0){
+ const run=s=>{let x=x0,y=y0,p=null;const out=[],h=.02;
+  for(let i=0;i<1600;i++){out.push([x,y]);const d=dir(f,x,y,p,s);if(!d)break;const d2=dir(f,x+d[0]*h/2,y+d[1]*h/2,d,s);if(!d2)break;x+=d2[0]*h;y+=d2[1]*h;p=d2;
+   if(Math.abs(x)>R+.6||Math.abs(y)>R+.6){out.push([x,y]);break}
+   if(i>40&&Math.hypot(x-x0,y-y0)<h*.8)break}
+  return out};
+ return[...run(-1).reverse(),...run(1).slice(1)];
+}
+
+/* HERO */
+const heroSet=[B[4],B[7],B[8],B[11],B[2],B[5]];
+const hv=view('hero',{curves:[]});
+const cols=['--acc','--c2','--c3'];
+function setHero(i){hv.f=heroSet[i].f;hv.curves=[];[[1,1],[-2,0],[0,-2]].forEach(([x,y],k)=>{if(isFinite(hv.f(x,y)))hv.curves.push({pts:trace(hv.f,x,y),col:cols[k%3]})});
+ document.getElementById('heroLbl').textContent=lbl(heroSet[i].t);
+ document.querySelectorAll('#heroEq button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));draw(hv)}
+document.getElementById('heroEq').innerHTML=heroSet.map((e,i)=>`<button data-i="${i}">${e.t}</button>`).join('');
+document.getElementById('heroEq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHero(+b.dataset.i)});
+document.getElementById('heroClear').addEventListener('click',()=>{hv.curves=[];draw(hv)});
+hv.cv.addEventListener('click',e=>{const r=hv.cv.getBoundingClientRect(),span=2*R+.8;const x=(e.clientX-r.left)/r.width*span-R-.4,y=(1-(e.clientY-r.top)/r.height)*span-R-.4;
+ if(Number.isNaN(hv.f(x,y)))return;hv.curves.push({pts:trace(hv.f,x,y),col:cols[hv.curves.length%3]});draw(hv)});
+setHero(0);
+
+/* PART 1 */
+const f1=(x,y)=>x-y;
+const P1=[[1,2],[-1,1],[2,0],[0,0],[-2,-3]];
+const p1ok=new Set();
+document.getElementById('slopeQs').innerHTML=P1.map(([x,y],i)=>`<label><span>At <span class="m">(${x}, ${y})</span>, slope =</span><input id="s${i}" inputmode="decimal" autocomplete="off"><span class="r" id="r${i}"></span></label>`).join('');
+const bv=view('build',{f:f1,only:[]});
+function upd1(){bv.only=[...p1ok].map(i=>P1[i]);draw(bv);tally()}
+document.getElementById('slopeCheck').addEventListener('click',()=>{
+ P1.forEach(([x,y],i)=>{const inp=document.getElementById('s'+i),r=document.getElementById('r'+i),v=parseFloat(inp.value.replace('−','-'));
+  if(inp.value.trim()==='')r.textContent='';else if(v===f1(x,y)){r.textContent='✓';r.style.color=cs('--ok');p1ok.add(i)}else{r.textContent=`✗ try ${x} − (${y})`;r.style.color=cs('--bad')}});
+ const fb=document.getElementById('slopeFb');
+ if(p1ok.size===5){fb.className='fb y';fb.textContent='All five are correct. Now press "Show the whole field." The segments are flat along y = x because x − y = 0 there.'}
+ else{fb.className='fb n';fb.textContent=`${p1ok.size} of 5 correct so far. Remember to subtract a negative carefully: 2 − (−3) = 5.`}
+ upd1()});
+document.getElementById('slopeAll').addEventListener('click',()=>{bv.only=null;draw(bv)});
+
+/* PART 2 */
+view('cl1',{f:B[0].f});view('cl2',{f:B[2].f});view('cl3',{f:B[4].f});
+
+/* PART 3 */
+const mv=view('match',{});
+const M={r:0,t:0,cur:null,done:false};
+function newMatch(){
+ let t;do{t=pick(B)}while(M.cur&&t===M.cur.t);
+ const opts=shuffle([t,...shuffle(B.filter(b=>b!==t)).slice(0,3)]);
+ M.cur={t,opts};M.done=false;mv.f=t.f;draw(mv);
+ document.getElementById('mOpts').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${lbl(o.t)}</button>`).join('');
+ document.getElementById('mFb').className='fb';document.getElementById('mFb').textContent='';
+}
+document.getElementById('mOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||M.done)return;M.done=true;M.t++;
+ const o=M.cur.opts[+b.dataset.i],t=M.cur.t,fb=document.getElementById('mFb');
+ document.querySelectorAll('#mOpts button').forEach((x,i)=>{x.disabled=true;if(M.cur.opts[i]===t)x.classList.add('y')});
+ if(o===t){M.r++;fb.className='fb y';fb.textContent='Correct. '+t.c}
+ else{b.classList.add('n');fb.className='fb n';fb.textContent=`Not quite. This is ${lbl(t.t)}. ${t.c} The one you chose, ${lbl(o.t)}, would look different: ${o.c}`}
+ score('m',M.r,M.t,6);tally()});
+document.getElementById('mNext').addEventListener('click',newMatch);
+function score(p,r,t,g){document.getElementById(p+'R').textContent=r;document.getElementById(p+'T').textContent=t;document.getElementById(p+'Bar').style.width=Math.min(100,r/g*100)+'%'}
+newMatch();
+
+/* PART 4 */
+const cv4=view('curve',{});
+const C={r:0,t:0,cur:null,done:false};
+const near=[];for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)near.push([x,y]);
+const ang=m=>isFinite(m)?Math.atan(m):Math.PI/2;
+function miss(f,pts){let best={d:0};for(let i=4;i<pts.length-4;i+=4){const[x,y]=pts[i];if(Math.abs(x)>R-.2||Math.abs(y)>R-.2)continue;const mf=f(x,y);if(!isFinite(mf)&&!(mf===Infinity))continue;
+ const dx=pts[i+4][0]-pts[i-4][0],dy=pts[i+4][1]-pts[i-4][1];let a=Math.atan2(dy,dx),b=ang(mf);let d=Math.abs(((a-b)%Math.PI+Math.PI)%Math.PI);d=Math.min(d,Math.PI-d);
+ if(d>best.d)best={d,x,y,mf,mc:dx?dy/dx:Infinity}}return best}
+const fmt=m=>!isFinite(m)||Math.abs(m)>40?'vertical':(Math.round(m*10)/10).toString().replace('-','−');
+function inView(p){return p.filter(([x,y])=>Math.abs(x)<=R&&Math.abs(y)<=R).length}
+function newCurve(){
+ for(let tries=0;tries<300;tries++){
+  const t=pick(B),[x0,y0]=pick(near);if(!isFinite(t.f(x0,y0)))continue;
+  const fk=shuffle(B.filter(b=>b!==t&&isFinite(b.f(x0,y0)))).slice(0,2);if(fk.length<2)continue;
+  const tp=trace(t.f,x0,y0);if(inView(tp)<120)continue;
+  const fps=fk.map(b=>trace(b.f,x0,y0));if(fps.some(p=>inView(p)<120))continue;
+  const ms=fps.map(p=>miss(t.f,p));if(ms.some(m=>m.d<.45))continue;
+  const items=shuffle([{pts:tp,ok:true},{pts:fps[0],ok:false,m:ms[0]},{pts:fps[1],ok:false,m:ms[1]}]);
+  items.forEach((it,i)=>{it.col=cols[i];it.L='ABC'[i]});
+  C.cur={t,items,x0,y0};C.done=false;
+  cv4.f=t.f;cv4.curves=items.map(i=>({pts:i.pts,col:i.col}));cv4.marks=[{x:x0,y:y0,t:'P'}];draw(cv4);
+  document.getElementById('cEq').textContent=lbl(t.t);
+  document.getElementById('cKey').innerHTML=items.map(i=>`<span style="color:var(${i.col})">Curve ${i.L}</span>`).join('');
+  document.getElementById('cOpts').innerHTML=items.map((i,k)=>`<button data-i="${k}" style="font:700 1.1rem 'Playfair Display',serif;text-align:center;color:var(${i.col})">${i.L}</button>`).join('');
+  document.getElementById('cFb').className='fb';document.getElementById('cFb').textContent='';return}
+}
+document.getElementById('cOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||C.done)return;C.done=true;C.t++;
+ const it=C.cur.items[+b.dataset.i],good=C.cur.items.find(i=>i.ok),fb=document.getElementById('cFb');
+ document.querySelectorAll('#cOpts button').forEach((x,i)=>{x.disabled=true;if(C.cur.items[i].ok)x.classList.add('y')});
+ const why=i=>`Curve ${i.L} cuts across the field: near (${i.m.x.toFixed(1)}, ${i.m.y.toFixed(1)}) the segments have slope ${fmt(i.m.mf)}, but curve ${i.L} has slope about ${fmt(i.m.mc)}.`;
+ if(it.ok){C.r++;fb.className='fb y';fb.textContent=`Correct. Curve ${good.L} stays tangent to the segments everywhere. `+C.cur.items.filter(i=>!i.ok).map(why).join(' ')}
+ else{b.classList.add('n');fb.className='fb n';fb.textContent=`Not this one. ${why(it)} Curve ${good.L} is the solution: trace it with your finger and it never crosses a segment.`}
+ cv4.curves=C.cur.items.map(i=>({pts:i.pts,col:i.ok?i.col:'--grid'}));draw(cv4);
+ score('c',C.r,C.t,4);tally()});
+document.getElementById('cNext').addEventListener('click',newCurve);
+newCurve();
+
+/* PART 5 */
+const Q=[
+ {e:'y',f:(x,y)=>y,o:['y = eˣ + ½','y = ½eˣ','y = ½x','y = ½x²'],a:1,g:x=>.5*Math.exp(x),w:'If y = ½eˣ, then dy/dx = ½eˣ, which is exactly y. ✓ For y = eˣ + ½, dy/dx = eˣ but y = eˣ + ½, so the two sides never match.'},
+ {e:'2x',f:(x,y)=>2*x,o:['y = x² − 3','y = 2x²','y = x² + 2x','y = 2x − 3'],a:0,g:x=>x*x-3,w:'The derivative of x² − 3 is 2x. ✓ Any constant works in place of −3, which is why this field has a whole stack of identical curves shifted up and down.'},
+ {e:'−x/y',f:(x,y)=>div(-x,y),o:['y = 9 − x²','y = −x','y = √(9 − x²)','y = 3 − x'],a:2,g:x=>Math.sqrt(9-x*x),w:'For y = √(9 − x²), the chain rule gives dy/dx = −x/√(9 − x²) = −x/y. ✓ It is the top half of a circle, matching the way the segments wrap around the origin.'},
+ {e:'x + y',f:(x,y)=>x+y,o:['y = x − 1','y = eˣ','y = −x + 1','y = −x − 1'],a:3,g:x=>-x-1,w:'For y = −x − 1, dy/dx = −1, and x + y = x + (−x − 1) = −1. ✓ Compare y = −x + 1: its dy/dx is −1 but x + y = 1, so it fails. This is the one straight-line solution of the field.'},
+ {e:'y/x',f:(x,y)=>div(y,x),o:['y = 4x','y = x + 4','y = x²','y = 4/x'],a:0,g:x=>4*x,w:'For y = 4x, dy/dx = 4, and y/x = 4x/x = 4. ✓ In fact every line through the origin solves this equation.'},
+ {e:'1 − y',f:(x,y)=>1-y,o:['y = 1 − x','y = 1 + 2e⁻ˣ','y = 1 + 2eˣ','y = eˣ'],a:1,g:x=>1+2*Math.exp(-x),w:'For y = 1 + 2e⁻ˣ, dy/dx = −2e⁻ˣ, and 1 − y = −2e⁻ˣ. ✓ As x grows the curve levels off at y = 1, right along the flat segments.'}
+];
+const A={n:0,r:0};
+document.getElementById('alg').innerHTML=Q.map((q,i)=>`<div class="card aq"><canvas id="aq${i}"></canvas><div><h3>${i+1}. Which function is a solution of <span class="m">${lbl(q.e)}</span>?</h3><div class="opts" data-q="${i}">${q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="af${i}"></div></div></div>`).join('');
+const av=Q.map((q,i)=>view('aq'+i,{f:q.f}));
+document.getElementById('alg').addEventListener('click',e=>{const b=e.target.closest('button'),box=b&&b.closest('.opts');if(!box||box.dataset.done)return;box.dataset.done=1;
+ const i=+box.dataset.q,q=Q[i],k=+b.dataset.k,fb=document.getElementById('af'+i);A.n++;
+ box.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('y')});
+ if(k===q.a){A.r++;fb.className='fb y';fb.textContent='Correct. '+q.w}else{b.classList.add('n');fb.className='fb n';fb.textContent='Not quite. '+q.w}
+ const pts=[];for(let x=-R-.5;x<=R+.5;x+=.02){const y=q.g(x);pts.push(isFinite(y)&&Math.abs(y)<R+2?[x,y]:null)}
+ av[i].curves=[{pts,col:'--acc'}];draw(av[i]);tally()});
+
+/* tally */
+function tally(){
+ const set=(id,v,g)=>{const el=document.getElementById(id);el.querySelector('b').textContent=`${Math.min(v,g)}/${g}`;el.classList.toggle('met',v>=g);return v>=g};
+ const all=[set('t1',p1ok.size,5),set('t3',M.r,6),set('t4',C.r,4),set('t5',A.n,6)].every(Boolean);
+ document.getElementById('doneMsg').textContent=all?`All goals met. Part 5 score: ${A.r} of 6 correct on the first try. Now go to Khan Academy below.`:'Keep going until all four boxes turn green.';
+}
+tally();
+}
+</script>
+</body>
+</html>
