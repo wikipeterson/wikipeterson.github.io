@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euler’s Method — Wikipeterson</title>
+<meta name="description" content="An interactive Euler's method visualizer for AP Calculus BC: step along tangent lines on a slope field, compare with the actual solution, and see how step size changes the error.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://wikipeterson.org/Calculus/eulers-method">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1410;
+  --paper:  #f5f0e8;
+  --cream:  #ede7d9;
+  --sepia:  #8b6f47;
+  --red:    #7A1518;
+  --red2:   #B31B1B;
+  --gold:   #F0B429;
+  --gold2:  #F5C842;
+  --line:   rgba(139,111,71,0.22);
+  --shadow: rgba(26,20,16,0.10);
+  /* names used by the drawing code */
+  --panel:  #ffffff;
+  --mute:   #8b6f47;
+  --seg:    #1a1410;
+  --acc:    #7A1518;
+  --c2:     #1f5f8b;
+  --c3:     #b07a12;
+  --ok:     #2d6a4f;
+  --bad:    #B31B1B;
+  --grid:   #e6dfd1;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+
+/* ── MASTHEAD ── */
+.masthead { background: var(--red); color: var(--paper); text-align: center; padding: 22px 20px 18px; position: relative; overflow: hidden; }
+.masthead::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,0,0,0.04) 60px,rgba(0,0,0,0.04) 61px); }
+.masthead::after  { content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold)); }
+.home-btn { position:absolute; top:10px; left:12px; z-index:10; display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); border-radius:6px; padding:5px 10px; color:rgba(255,255,255,0.85); font-family:'Source Serif 4',Georgia,serif; font-size:0.75rem; text-decoration:none; letter-spacing:.05em; transition:background .18s; }
+.home-btn:hover { background:rgba(255,255,255,0.22); color:#fff; }
+.masthead-rule        { height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto 10px; width:160px; }
+.masthead-wordmark    { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900; letter-spacing:0.02em; line-height:1.1; position:relative; }
+.masthead-topic       { font-size:clamp(0.82rem,2vw,1rem); letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,240,232,0.82); margin-top:6px; font-weight:300; position:relative; }
+.masthead-brand       { font-family:'Playfair Display',serif; font-size:clamp(0.82rem,2vw,1rem); font-weight:700; letter-spacing:0.08em; color:var(--gold2); margin-top:8px; position:relative; }
+.masthead-rule-bottom { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:10px auto 0; width:160px; }
+
+/* ── DOCUMENT ── */
+.doc { max-width: 1000px; margin: 0 auto; padding: 40px 24px 100px; }
+.section { margin-bottom: 64px; }
+.section-title { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700; color:var(--ink); padding-bottom:10px; border-bottom:2px solid var(--red); margin-bottom:22px; scroll-margin-top:20px; }
+.tag { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--sepia); margin-bottom:6px; }
+h3 { font-family:'Playfair Display',serif; font-size:1.12rem; font-weight:700; color:var(--red); line-height:1.3; margin:0 0 12px; }
+p { font-size:1.02rem; line-height:1.8; margin-bottom:14px; }
+.lead { max-width:72ch; }
+b, strong { font-weight:600; }
+.m { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:1.06em; white-space:nowrap; }
+a { color: var(--red); }
+
+.card { background:#fff; border-radius:10px; border-top:4px solid var(--red); box-shadow:0 4px 20px var(--shadow); padding:22px 24px; }
+.card.plain { border-top:1px solid var(--line); border:1px solid var(--line); box-shadow:0 2px 12px var(--shadow); }
+
+canvas { display:block; width:100%; aspect-ratio:1; border-radius:6px; background:#fff; }
+
+/* buttons */
+button { font-family:'Source Serif 4',Georgia,serif; font-size:0.95rem; font-weight:600; min-height:44px; padding:0 18px; border-radius:8px; border:1.5px solid var(--line); background:var(--cream); color:var(--ink); cursor:pointer; transition:border-color .15s, background .15s; }
+button:hover:not(:disabled) { border-color:var(--gold); background:#fdf6e3; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+button.go { background:var(--red); border-color:var(--red); color:#fff; }
+button.go:hover { background:var(--red2); border-color:var(--red2); }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+/* feedback */
+.fb { margin-top:14px; padding:12px 16px; border-radius:8px; border-left:4px solid var(--line); background:var(--cream); font-size:0.98rem; line-height:1.7; }
+.fb.y { border-color:var(--ok); background:#e3f1e8; }
+.fb.n { border-color:var(--bad); background:#fbe9e7; }
+.fb:empty { display:none; }
+
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.chips button { font-style:italic; font-size:1.05rem; padding:0 14px; }
+.chips button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:#fff; }
+.hint { font-size:0.9rem; color:var(--sepia); }
+
+/* ── SETUP ── */
+.lead { margin-bottom:20px; }
+.setup { margin-bottom:20px; }
+.setup .chips { margin:0 0 14px; }
+.fields { display:grid; gap:12px 14px; grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr)); align-items:end; }
+.fields label { display:block; font-size:0.9rem; color:var(--sepia); line-height:1.35; }
+.fields input { display:block; width:100%; min-height:44px; margin-top:4px; font:1.05rem 'Source Serif 4',Georgia,serif; padding:0 10px; border-radius:6px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); }
+.fields input[aria-invalid=true] { border-color:var(--bad); background:#fbe9e7; }
+@media (max-width:760px){ .fields { grid-template-columns:repeat(6,minmax(0,1fr)); } .fields label { grid-column:span 2; } .fields label.eq { grid-column:1/-1; } .fields label.wide { grid-column:span 3; } }
+
+/* ── TOOL ── */
+.tool { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); margin-bottom:56px; }
+@media (min-width:880px){ .tool { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); } }
+.tool canvas { aspect-ratio:auto; height:clamp(320px,56vw,470px); }
+.tool .card { padding:16px 18px; }
+.show { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:8px; }
+.show label { display:flex; align-items:center; gap:7px; min-height:40px; font-size:0.94rem; cursor:pointer; }
+.show input { width:18px; height:18px; accent-color:var(--red); }
+.show label::after { content:""; width:20px; height:4px; border-radius:2px; background:var(--k); }
+.steps-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.steps-top h2, .panel-h { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:var(--red); }
+.slide { display:block; font-size:0.94rem; color:var(--sepia); margin:8px 0 12px; }
+.slide input { display:block; width:100%; height:32px; accent-color:var(--red); cursor:pointer; }
+.btn-row button { flex:1 1 40%; padding:0 10px; }
+.say { margin-top:14px; font-size:1rem; line-height:1.65; }
+.say .ln { display:grid; grid-template-columns:5.6em minmax(0,1fr); gap:4px 10px; padding:7px 0; border-top:1px solid var(--line); }
+.say .ln span:first-child { color:var(--sepia); }
+.say .ln span:last-child { font-weight:600; overflow-wrap:anywhere; }
+button:disabled { opacity:.45; cursor:default; }
+
+/* ── TABLES ── */
+.scroll { overflow:auto; max-height:460px; background:#fff; border-radius:8px; border:1px solid var(--line); box-shadow:0 2px 12px var(--shadow); }
+table { width:100%; border-collapse:collapse; font-size:1rem; font-variant-numeric:tabular-nums lining-nums; }
+th { background:var(--cream); text-align:right; font-weight:600; font-size:0.92rem; padding:10px 14px; white-space:nowrap; position:sticky; top:0; }
+td { text-align:right; padding:9px 14px; border-top:1px solid var(--line); white-space:nowrap; }
+tr.now td { background:#fdf6e3; }
+tr.now td:first-child { box-shadow:inset 4px 0 0 var(--gold); }
+#cmp td { padding-block:5px; }
+#cmp .w { width:34%; text-align:left; }
+#cmp .w i { display:block; height:12px; min-width:2px; border-radius:2px; background:var(--red); }
+#cmp button { min-height:40px; padding:0 12px; min-width:56px; }
+@media (max-width:560px){ th,td { padding-inline:8px; } table { font-size:0.9rem; } th { font-size:0.82rem; } #cmp .w { width:18%; } }
+
+/* ── FOOTER ── */
+.site-footer { margin-top:60px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:0.72rem; letter-spacing:0.1em; color:var(--sepia); font-style:italic; }
+.footer-rule { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); width:80px; margin:0 auto 12px; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--red); border-radius:3px; }
+@media (max-width:560px){ .doc { padding:28px 14px 80px; } .card { padding:18px 16px; } }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <a class="home-btn" href="https://wikipeterson.org/Calculus/">&#8592; Home</a>
+  <div class="masthead-rule"></div>
+  <div class="masthead-wordmark">Euler’s Method</div>
+  <div class="masthead-topic">An Interactive Visualizer for AP Calculus BC</div>
+  <div class="masthead-brand">Wikipeterson Math</div>
+  <div class="masthead-rule-bottom"></div>
+</div>
+
+<div class="doc">
+
+  <p class="lead">Start at a known point. Find the slope there, follow that tangent line for a short step, then find the new slope and repeat: <span class="m">y<sub>new</sub> = y + h · (slope)</span>. Pick an equation or type your own, then take it one step at a time.</p>
+
+  <div class="card setup">
+    <div class="chips" id="eqs" role="group" aria-label="Example equations"></div>
+    <div class="fields">
+      <label class="eq">dy/dx =<input id="fx" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Start x<input id="x0" autocomplete="off"></label>
+      <label>Start y<input id="y0" autocomplete="off"></label>
+      <label>Target x<input id="xt" autocomplete="off"></label>
+      <label class="wide">Steps (1–64)<input id="n" autocomplete="off" inputmode="numeric"></label>
+      <label class="wide">Step size h<input id="h" autocomplete="off"></label>
+    </div>
+    <div class="fb n" id="err" role="alert"></div>
+  </div>
+
+  <div class="tool">
+    <div class="card plain">
+      <canvas id="plot" role="img" aria-label="Slope field with the Euler path and the actual solution"></canvas>
+      <div class="show">
+        <label style="--k:var(--acc)"><input type="checkbox" id="sE" checked>Euler path</label>
+        <label style="--k:var(--c2)"><input type="checkbox" id="sA" checked>Actual solution</label>
+        <label style="--k:#b9ad99"><input type="checkbox" id="sF" checked>Slope field</label>
+      </div>
+      <p class="hint" style="margin:4px 0 0">Drag the ringed starting point to move it.</p>
+    </div>
+    <div class="card">
+      <div class="steps-top"><h2 id="stepH"></h2><span class="hint" id="stepOf"></span></div>
+      <label class="slide"><span id="nLbl"></span><input type="range" id="nR" min="1" max="64"></label>
+      <div class="btn-row">
+        <button id="back">← Back</button><button class="go" id="next">Next step →</button>
+        <button id="play">Play</button><button id="reset">Start over</button>
+      </div>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">The steps in a table</div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of steps"><table id="tbl"><thead><tr><th>Step</th><th>x</th><th>y</th><th>Slope</th><th>h · slope</th><th>New y</th></tr></thead><tbody></tbody></table></div>
+    <p class="caption hint" style="margin-top:10px">Values are shown to 4 decimal places, but nothing is rounded between steps.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What smaller steps do to the error</div>
+    <p class="lead" id="cmpSay"></p>
+    <div class="scroll" style="max-height:none"><table id="cmp"><thead><tr><th>Steps</th><th>h</th><th>Estimate</th><th>Error</th><th class="w"></th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" style="margin-top:10px">Choose a number of steps to see it on the graph. Error is |actual − estimate|.</p>
+  </div>
+
+  <div class="site-footer">
+    <div class="footer-rule"></div>
+    wikipeterson.org
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ── expression parser: numbers, x, y, e, pi, + - * / ^, parentheses, functions ── */
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,ln:Math.log,log:Math.log10,sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp};
+function lex(s){
+ s=s.replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/√/g,'sqrt').toLowerCase();
+ const re=/\s*(?:(\d+\.?\d*|\.\d+)|(sin|cos|tan|ln|log|sqrt|abs|exp)|(pi|e|x|y)|([-+*\/^()]))/y,out=[];
+ s=s.trimEnd();
+ while(re.lastIndex<s.length){const i=re.lastIndex,m=re.exec(s);
+  if(!m)throw Error(`I can’t read “${s.slice(i).trim().slice(0,8)}”. Use x, y, numbers, + − * / ^, and sin, cos, tan, ln, log, sqrt, abs or exp.`);
+  out.push(m[1]?{t:'n',v:m[1]}:m[2]?{t:'f',v:m[2]}:m[3]?{t:'v',v:m[3]}:{t:m[4],v:m[4]})}
+ if(!out.length)throw Error('Type an expression in x and y, such as x + y.');
+ return out}
+function parse(T){
+ let i=0;const is=t=>T[i]&&T[i].t===t;
+ const sum=()=>{let a=prod();while(is('+')||is('-')){const o=T[i++].t,l=a,r=prod();a=o==='+'?(x,y)=>l(x,y)+r(x,y):(x,y)=>l(x,y)-r(x,y)}return a};
+ const prod=()=>{let a=neg();for(;;){
+   if(is('*')||is('/')){const o=T[i++].t,l=a,r=neg();a=o==='*'?(x,y)=>l(x,y)*r(x,y):(x,y)=>l(x,y)/r(x,y)}
+   else if(is('n')||is('v')||is('f')||is('(')){const l=a,r=pow();a=(x,y)=>l(x,y)*r(x,y)}
+   else return a}};
+ const neg=()=>{if(is('-')){i++;const a=neg();return(x,y)=>-a(x,y)}if(is('+')){i++;return neg()}return pow()};
+ const pow=()=>{const b=atom();if(is('^')){i++;const p=neg();return(x,y)=>b(x,y)**p(x,y)}return b};
+ const group=()=>{i++;const a=sum();if(!is(')'))throw Error('A parenthesis is missing.');i++;return a};
+ const atom=()=>{const k=T[i];
+   if(!k)throw Error('The expression looks unfinished.');
+   if(k.t==='n'){i++;const v=+k.v;return()=>v}
+   if(k.t==='v'){i++;return k.v==='x'?x=>x:k.v==='y'?(x,y)=>y:k.v==='e'?()=>Math.E:()=>Math.PI}
+   if(k.t==='f'){i++;if(!is('('))throw Error(`Put parentheses after ${k.v}, like ${k.v}(x).`);const a=group(),g=FN[k.v];return(x,y)=>g(a(x,y))}
+   if(k.t==='(')return group();
+   throw Error(`“${k.v}” is in an unexpected place.`)};
+ const r=sum();if(i<T.length)throw Error(`“${T[i].v}” is in an unexpected place.`);return r}
+function num(id,name){const s=$(id).value;try{const T=lex(s);if(T.some(t=>t.v==='x'||t.v==='y'))throw 0;const v=parse(T)(0,0);if(!isFinite(v)||Math.abs(v)>1e4)throw 0;return v}catch{const e=Error(`${name} needs to be a number, such as 2, 0.5 or 1/4.`);e.id=id;throw e}}
+
+/* ── formatting ── */
+const r4=v=>Math.round(v*1e4)/1e4;
+const fmt=v=>{if(!isFinite(v))return'undefined';if(Math.abs(v)>=1e6)return v.toExponential(3).replace('-','−').replace('e+','e');return String(r4(v)===0?0:r4(v)).replace('-','−')};
+const fmtE=v=>Math.abs(v)<1e-9?'0':Math.abs(v)<.00005?'< 0.0001':fmt(v);
+const par=v=>v<0?`(${fmt(v)})`:fmt(v);
+const eqs=v=>Math.abs(v-r4(v))<1e-10*Math.max(1,Math.abs(v))?'=':'≈';
+/* expression as HTML; with a point given, its coordinates are substituted. Every token comes from lex(), so it is safe markup. */
+function show(T,p){let h='';
+ T.forEach((k,i)=>{const a=T[i-1],b=T[i+1],bin=a&&!'+-*/^('.includes(a.t);
+  if(a&&a.t==='^'&&k.t==='n'){h+=`<sup>${k.v}</sup>`;return}
+  if(k.t==='^'){if(!(b&&b.t==='n'))h+='^';return}
+  if(k.t==='+'||k.t==='-'){const s=k.t==='+'?'+':'−';h+=bin?` ${s} `:s;return}
+  if(k.t==='*'){h+=' · ';return}
+  if(p&&(k.v==='x'||k.v==='y')){const v=p[k.v==='x'?0:1],near=[a,b].some((q,j)=>q&&(j?'nvf(^':'nvf)').includes(q.t));h+=v<0||near?`(${fmt(v)})`:fmt(v);return}
+  h+=k.v==='pi'?'π':k.v});
+ return h}
+
+/* ── math ── */
+function euler(f,x0,y0,X,n){const h=(X-x0)/n,P=[{x:x0,y:y0}];
+ for(let i=0;i<n;i++){const p=P[i];p.m=f(p.x,p.y);if(!isFinite(p.m))break;const y=p.y+h*p.m;if(!isFinite(y)||Math.abs(y)>1e9)break;P.push({x:i===n-1?X:x0+(i+1)*h,y})}
+ return P}
+/* adaptive RK4 with step doubling; stops where the solution blows up or the slope stops existing */
+function actual(f,x0,y0,X){
+ const rk=(x,y,h)=>{const a=f(x,y),b=f(x+h/2,y+h/2*a),c=f(x+h/2,y+h/2*b),d=f(x+h,y+h*c);return y+h/6*(a+2*b+2*c+d)};
+ const s=Math.sign(X-x0),span=Math.abs(X-x0),hm=span/240;let x=x0,y=y0,h=hm,left=span;const P=[[x,y]];
+ for(let i=0;i<40000&&left>1e-12*span;i++){
+  const g=Math.min(h,left),one=rk(x,y,s*g),mid=rk(x,y,s*g/2),two=rk(x+s*g/2,mid,s*g/2);
+  if(isFinite(one)&&isFinite(two)&&Math.abs(one-two)<=1e-10*(1+Math.abs(y))){left-=g;x=X-s*left;y=two;P.push([x,y]);h=Math.min(hm,g*1.6);if(Math.abs(y)>1e6)break}
+  else{h=g/2;if(h<1e-9*Math.max(1,span))break}}
+ return{P,ok:left<=1e-12*span,y}}
+function concavity(f,P){const m=P.map(p=>f(p[0],p[1])),big=Math.max(1e-9,...m.map(Math.abs));let up=0,dn=0;
+ for(let i=1;i<P.length;i++){const d=(m[i]-m[i-1])/(P[i][0]-P[i-1][0]);if(d>1e-6*big)up++;else if(d<-1e-6*big)dn++}
+ return up&&dn?'mixed':up?'up':dn?'down':'line'}
+
+/* ── state ── */
+const EX=[['x + y',0,1,2,4],['y',0,1,2,4],['x − y',0,2,3,5],['2x',0,0,3,6],['y(4 − y)/2',0,.5,3,6],['−3y',0,2,1.5,3]];
+const S={T:null,f:null,x0:0,y0:1,X:2,n:4,k:1,t:1,P:[],A:null};
+let win=null,drag=false,raf=0,playing=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const last=()=>S.P.length-1;
+function solve(){S.P=euler(S.f,S.x0,S.y0,S.X,S.n);S.A=actual(S.f,S.x0,S.y0,S.X)}
+function fit(){const xs=[S.x0,S.X];let ys=S.P.map(p=>p.y);
+ const e0=Math.min(...ys),e1=Math.max(...ys),room=Math.max(e1-e0,2)*3;
+ for(const[,y]of S.A.P)if(S.A.ok||(y>e0-room&&y<e1+room))ys.push(y);
+ let a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+ const px=(b-a)*.12;let py=(d-c)*.1;if(d-c<1e-6)py=1;else if(py<.05*(b-a))py=.05*(b-a)+.05;
+ win={a:a-px*(S.X<S.x0?1.8:.8),b:b+px*(S.X>S.x0?1.8:.8),c:c-py,d:d+py}}
+
+/* ── drawing ── */
+const C=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const K={ink:C('--ink'),acc:C('--acc'),c2:C('--c2'),c3:'#8a5d08',mute:C('--mute'),grid:C('--grid'),bad:C('--ok')};
+const cv=$('plot');let G=null;
+const nice=(span,count)=>{const r=span/count,p=10**Math.floor(Math.log10(r)),q=r/p;return(q<1.5?1:q<3.5?2:q<7.5?5:10)*p};
+function draw(){
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W||!win||!S.f)return;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
+ const tx=nice(win.b-win.a,W/75),ty=nice(win.d-win.c,H/55),lab=v=>String(+v.toPrecision(8)).replace('-','−');
+ const font=(s,w=400)=>`${w} ${s}px "Source Serif 4",Georgia,serif`;c.font=font(13);
+ const yt=[];for(let i=Math.ceil(win.c/ty);i*ty<=win.d;i++)yt.push(i*ty);
+ const xt=[];for(let i=Math.ceil(win.a/tx);i*tx<=win.b;i++)xt.push(i*tx);
+ const L=14+Math.max(...yt.map(v=>c.measureText(lab(v)).width)),B=26,w=W-L-6,h=H-B-6;
+ const X=x=>L+(x-win.a)/(win.b-win.a)*w,Y=y=>6+(win.d-y)/(win.d-win.c)*h;G={X,Y,L,w,h};
+ const seg=(x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+ c.fillStyle=K.mute;c.textBaseline='middle';c.textAlign='right';
+ for(const v of yt){const z=Math.abs(v)<ty/1e6;c.strokeStyle=z?K.mute:K.grid;c.lineWidth=z?1.5:1;seg(L,Y(v),L+w,Y(v));c.fillText(lab(z?0:v),L-6,Y(v))}
+ c.textAlign='center';c.textBaseline='top';
+ for(const v of xt){const z=Math.abs(v)<tx/1e6;c.strokeStyle=z?K.mute:K.grid;c.lineWidth=z?1.5:1;seg(X(v),6,X(v),6+h);c.fillText(lab(z?0:v),X(v),6+h+6)}
+ c.save();c.beginPath();c.rect(L,6,w,h);c.clip();
+ const ux=w/(win.b-win.a),uy=h/(win.d-win.c);
+ if($('sF').checked){
+  const sub=(t,u)=>{for(const q of[1,2,4,5,10])if(t*u/q<=38)return t/q;return t/10},sx=sub(tx,ux),sy=sub(ty,uy),R=Math.min(sx*ux,sy*uy,34)*.36;
+  c.strokeStyle='#b9ad99';c.lineWidth=1.5;c.lineCap='round';c.beginPath();
+  for(let i=Math.ceil(win.a/sx);i*sx<=win.b;i++)for(let j=Math.ceil(win.c/sy);j*sy<=win.d;j++){
+   const x=i*sx,y=j*sy,m=S.f(x,y);if(Number.isNaN(m))continue;let a=0,b=1;if(isFinite(m)){const g=Math.hypot(ux,m*uy);a=ux/g;b=m*uy/g}
+   c.moveTo(X(x)-a*R,Y(y)+b*R);c.lineTo(X(x)+a*R,Y(y)-b*R)}
+  c.stroke()}
+ c.lineJoin='round';
+ if($('sA').checked){c.strokeStyle=K.c2;c.lineWidth=3;c.beginPath();S.A.P.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke()}
+ const halo=(s,x,y,col,al,bl)=>{c.font=font(14,600);c.textAlign=al;c.textBaseline=bl;c.lineWidth=5;c.strokeStyle='rgba(255,255,255,.92)';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)};
+ if($('sE').checked){
+  const k=Math.min(S.k,last()),p=S.P[k-1],q=S.P[k];
+  let hx,hy;if(k){hx=p.x+(q.x-p.x)*S.t;hy=p.y+(q.y-p.y)*S.t}
+  if(k){ /* tangent line and rise/run for the current step */
+   const D=(win.b-win.a);c.strokeStyle=K.acc;c.globalAlpha=.4;c.lineWidth=1.5;c.setLineDash([5,5]);seg(X(p.x-D),Y(p.y-D*p.m),X(p.x+D),Y(p.y+D*p.m));c.setLineDash([]);c.globalAlpha=1;
+   c.strokeStyle=K.c3;c.lineWidth=2;seg(X(p.x),Y(p.y),X(hx),Y(p.y));seg(X(hx),Y(p.y),X(hx),Y(hy))}
+  c.strokeStyle=K.acc;c.lineWidth=3;c.beginPath();for(let i=0;i<k;i++)i?c.lineTo(X(S.P[i].x),Y(S.P[i].y)):c.moveTo(X(S.P[i].x),Y(S.P[i].y));
+  if(k)c.lineTo(X(hx),Y(hy));c.stroke();
+  const rad=Math.max(2.5,Math.min(5,w/S.n/5));
+  for(let i=1;i<=k;i++){if(i===k&&S.t<1)break;c.fillStyle=K.acc;c.beginPath();c.arc(X(S.P[i].x),Y(S.P[i].y),rad,0,7);c.fill()}
+  if(k&&S.t===1){const done=k===S.n&&S.A.ok&&$('sA').checked,run=Math.abs(X(q.x)-X(p.x)),rise=Math.abs(Y(q.y)-Y(p.y)),up=q.y>=p.y,rt=q.x>p.x;
+   if(run>44)halo('h = '+fmt(q.x-p.x),(X(p.x)+X(q.x))/2,Y(p.y)+(up?5:-5),K.c3,'center',up?'top':'bottom');
+   if(rise>20){const s='Δy = '+fmt(q.y-p.y);c.font=font(14,600);const tw=c.measureText(s).width,out=rt?X(q.x)+8+tw<L+w:X(q.x)-8-tw>L;
+    const right=rt===out;halo(s,X(q.x)+(right?8:-8),(Y(p.y)+Y(q.y))/2,K.c3,right?'left':'right','middle')}
+   if(done){const a=Y(q.y),b=Y(S.A.y),x=X(q.x);if(Math.abs(a-b)>3){c.strokeStyle=K.bad;c.lineWidth=3;c.setLineDash([3,4]);c.lineCap='butt';seg(x,a,x,b);c.setLineDash([]);
+     if(Math.abs(a-b)>22)halo('error',x+(rt?7:-7),(a+b)/2,K.bad,rt?'left':'right','middle')}}}
+ }
+ c.beginPath();c.arc(X(S.x0),Y(S.y0),8,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle=K.acc;c.lineWidth=3;c.stroke();c.beginPath();c.arc(X(S.x0),Y(S.y0),3,0,7);c.fillStyle=K.acc;c.fill();
+ c.restore()}
+
+/* ── words and tables ── */
+const ln=(a,b)=>`<div class="ln"><span>${a}</span><span>${b}</span></div>`;
+function verdict(){
+ const e=S.P[last()].y,at=`x = ${fmt(S.X)}`;
+ if(!S.A.ok)return`<div class="fb n">The actual solution doesn’t reach ${at}. It ends or becomes unbounded near x = ${fmt(S.A.P.at(-1)[0])}, but Euler’s method steps right past that.</div>`;
+ const a=S.A.y,d=e-a,c=concavity(S.f,S.A.P);let w;
+ if(Math.abs(d)<1e-7*(1+Math.abs(a)))w=c==='line'?'The solution is a straight line, so Euler’s method is exact.':'The estimate matches the actual value.';
+ else{const under=d<0;w=`It is an <b>${under?'under':'over'}estimate</b>. `;
+  if(c==='up'||c==='down'){const fits=(c==='up')===under;w+=fits?`The solution is concave ${c} here, so tangent steps land ${under?'below':'above'} the curve.`:`The solution is concave ${c}, which usually gives an ${under?'over':'under'}estimate, but these steps are large enough to overshoot the curve.`}
+  else w+='The solution changes concavity on this interval, so concavity alone doesn’t tell you which way the error goes.'}
+ return ln('Actual',`y(${fmt(S.X)}) ${eqs(a)} ${fmt(a)}`)+ln('Error',fmtE(Math.abs(d)))+`<div class="fb y">${w}</div>`}
+function words(){
+ const k=Math.min(S.k,last()),end=k===last(),stuck=end&&last()<S.n;
+ $('stepH').textContent=k?`Step ${k}`:'Starting point';$('stepOf').textContent=`${k} of ${S.n} done`;
+ $('nLbl').innerHTML=`Number of steps: <b style="color:var(--ink)">${S.n}</b>, so h = ${fmt((S.X-S.x0)/S.n)}`;
+ $('back').disabled=k===0;$('next').disabled=end;$('reset').disabled=k===0&&!playing;$('play').textContent=playing?'Pause':end&&!stuck?'Replay':'Play';$('play').disabled=last()===0;
+ let s='';const h=(S.X-S.x0)/S.n;
+ if(!k&&last())s=`Start at (${fmt(S.x0)}, ${fmt(S.y0)}). Before pressing Next step, find the slope there and predict the next point.`;
+ if(k){const p=S.P[k-1],q=S.P[k],dy=h*p.m;
+  s=ln('From',`(${fmt(p.x)}, ${fmt(p.y)})`)+ln('Slope',(S.T.some(t=>t.v==='x'||t.v==='y')?show(S.T,[p.x,p.y])+` ${eqs(p.m)} `:'')+fmt(p.m))+ln('h · slope',`${fmt(h)} · ${par(p.m)} ${eqs(dy)} ${fmt(dy)}`)+ln('New y',`${fmt(p.y)} + ${par(dy)} ${eqs(q.y)} ${fmt(q.y)}`)+ln('New point',`(${fmt(q.x)}, ${fmt(q.y)})`)}
+ if(stuck){const p=S.P[last()];s+=`<div class="fb n">${isFinite(p.m)?'The next value is too large to plot.':`The slope is undefined at (${fmt(p.x)}, ${fmt(p.y)}), so the method can’t continue.`}</div>`}
+ else if(end)s+=verdict();
+ $('say').innerHTML=s;
+ const tb=$('tbl').tBodies[0];tb.innerHTML=k?S.P.slice(0,k).map((p,i)=>`<tr class="${i===k-1?'now':''}"><td>${i+1}</td><td>${fmt(p.x)}</td><td>${fmt(p.y)}</td><td>${fmt(p.m)}</td><td>${fmt(h*p.m)}</td><td><b>${fmt(S.P[i+1].y)}</b></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:left;white-space:normal">Each step you take adds a row here.</td></tr>';
+ const box=$('tbl').parentElement;box.scrollTop=box.scrollHeight}
+function compare(){
+ const rows=[1,2,4,8,16,32,64].map(n=>{const P=euler(S.f,S.x0,S.y0,S.X,n),ok=P.length===n+1,y=P.at(-1).y;return{n,ok,y,e:ok&&S.A.ok?Math.abs(y-S.A.y):NaN}});
+ const mx=Math.max(...rows.map(r=>r.e||0));
+ $('cmp').tBodies[0].innerHTML=rows.map(r=>`<tr class="${r.n===S.n?'now':''}"><td><button data-n="${r.n}" aria-label="Use ${r.n} steps">${r.n}</button></td><td>${fmt((S.X-S.x0)/r.n)}</td><td>${r.ok?fmt(r.y):'—'}</td><td>${isNaN(r.e)?'—':fmtE(r.e)}</td><td class="w">${mx>1e-9&&r.e>=0?`<i style="width:${r.e/mx*100}%"></i>`:''}</td></tr>`).join('');
+ const q=rows[5].e/rows[6].e,z=`y(${fmt(S.X)})`;
+ $('cmpSay').textContent=!S.A.ok?`The actual solution doesn’t reach x = ${fmt(S.X)}, so there is no error to measure. The estimates below don’t settle on a value you can trust.`:
+  mx<1e-7?`Every estimate of ${z} is exact here, because the solution is a straight line.`:
+  q>1.6&&q<2.5?`The actual value is ${z} ≈ ${fmt(S.A.y)}. Once the steps are small, cutting h in half cuts the error roughly in half.`:
+  `The actual value is ${z} ≈ ${fmt(S.A.y)}. The estimates get closer to it as h shrinks.`}
+
+/* ── updates ── */
+function sync(skip){const set=(id,v)=>{if(id!==skip)$(id).value=v;$(id).removeAttribute('aria-invalid')};
+ const plain=v=>String(+v.toFixed(6));
+ set('x0',plain(S.x0));set('y0',plain(S.y0));set('xt',plain(S.X));set('n',S.n);set('h',plain((S.X-S.x0)/S.n));$('nR').value=S.n;$('fx').removeAttribute('aria-invalid');$('err').textContent='';
+ const cur=$('fx').value.replace(/\s/g,'');document.querySelectorAll('#eqs button').forEach((b,i)=>b.setAttribute('aria-pressed',EX[i][0].replace(/\s/g,'')===cur))}
+function stop(){playing=false;cancelAnimationFrame(raf);S.t=1}
+function render(refit=true){if(refit)fit();draw();words();compare()}
+function changed(whole){stop();const full=whole||S.k>=S.n0;S.n0=S.n;solve();S.k=full?S.n:Math.min(S.k,S.n);render()}
+function fail(e,id){stop();$('err').textContent=e.message;$(e.id||id).setAttribute('aria-invalid','true');draw();words()}
+function read(id){
+ try{
+  let T=S.T,f=S.f;if(id==='fx'){T=lex($('fx').value);f=parse(T)}
+  let x0=S.x0,y0=S.y0,X=S.X,n=S.n;
+  if(id==='x0')x0=num(id,'Start x');if(id==='y0')y0=num(id,'Start y');if(id==='xt')X=num(id,'The x you are estimating at');
+  if(Math.abs(X-x0)<1e-6)throw Error('The starting x and the x you are estimating at have to be different.');
+  if(id==='n'){n=num(id,'Steps');if(n!==Math.round(n)||n<1||n>64)throw Error('Steps needs to be a whole number from 1 to 64.')}
+  if(id==='h'){const h=num(id,'Step size'),q=(X-x0)/h;if(h===0)throw Error('The step size can’t be 0.');
+   if(q<0)throw Error(`To get from x = ${fmt(x0)} to x = ${fmt(X)}, h has to be ${X>x0?'positive':'negative'}.`);
+   n=Math.round(q);if(n<1||Math.abs(q-n)>1e-4)throw Error(`Steps of ${fmt(h)} from x = ${fmt(x0)} don’t land exactly on x = ${fmt(X)}.`);
+   if(n>64)throw Error(`That would take ${n} steps. The limit is 64.`)}
+  Object.assign(S,{T,f,x0,y0,X,n});sync();changed()
+ }catch(e){fail(e,id)}}
+function preset(i){const[e,x0,y0,X,n]=EX[i];$('fx').value=e;const T=lex(e);stop();Object.assign(S,{T,f:parse(T),x0,y0,X,n,n0:n,k:1});sync();solve();render()}
+function setN(n,whole){S.n=n;sync();changed(whole)}
+
+$('eqs').innerHTML=EX.map((e,i)=>`<button data-i="${i}">${show(lex(e[0]))}</button>`).join('');
+$('eqs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.i)});
+for(const id of['fx','x0','y0','xt','n','h']){$(id).addEventListener('change',()=>read(id));$(id).addEventListener('keydown',e=>{if(e.key==='Enter')read(id)})}
+$('nR').addEventListener('input',e=>setN(+e.target.value));
+$('cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;setN(+n,true);$('cmp').querySelector(`[data-n="${n}"]`).focus({preventScroll:true})});
+for(const id of['sE','sA','sF'])$(id).addEventListener('change',draw);
+
+/* stepping */
+function grow(then){S.k++;S.t=still.matches?1:0;words();const t0=performance.now(),dur=playing?Math.max(90,Math.min(700,5000/S.n)):450;
+ const go=now=>{S.t=still.matches?1:Math.max(0,Math.min(1,(now-t0)/dur));draw();if(S.t<1||(then&&now-t0<dur*1.6+(still.matches?500:0)))raf=requestAnimationFrame(go);else if(then)then()};raf=requestAnimationFrame(go)}
+const run=()=>{if(!playing)return;if(S.k>=last()){playing=false;words();return}grow(run)};
+$('next').addEventListener('click',()=>{stop();if(S.k<last())grow();else words()});
+$('back').addEventListener('click',()=>{stop();S.k=Math.max(0,Math.min(S.k,last())-1);draw();words()});
+$('reset').addEventListener('click',()=>{stop();S.k=0;draw();words()});
+$('play').addEventListener('click',()=>{if(playing){stop();draw();words();return}stop();if(S.k>=last())S.k=0;playing=true;run()});
+
+/* drag the starting point */
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const near=e=>{if(!G)return false;const[a,b]=pos(e);return Math.hypot(a-G.X(S.x0),b-G.Y(S.y0))<26};
+cv.addEventListener('touchstart',e=>{if(near(e.touches[0]))e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{if(!near(e))return;stop();drag=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=near(e)?'grab':'default';return}
+ const[a,b]=pos(e),snap=(v,t)=>Math.round(v/t)*t,gx=nice(win.b-win.a,40),gy=nice(win.d-win.c,40);
+ const x=snap(Math.max(win.a,Math.min(win.b,win.a+(a-G.L)/G.w*(win.b-win.a))),gx),y=snap(Math.max(win.c,Math.min(win.d,win.d-(b-6)/G.h*(win.d-win.c))),gy);
+ if(Math.abs(x-S.X)<1e-6)return;S.x0=+x.toFixed(8);S.y0=+y.toFixed(8);sync();solve();render(false)});
+const drop=()=>{if(!drag)return;drag=false;cv.style.cursor='default';fit();draw()};
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+
+preset(0);
+const ro=new ResizeObserver(draw);ro.observe(cv);
+document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
