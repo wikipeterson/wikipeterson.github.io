@@ -73,9 +73,10 @@ def build_recipe(recipe, fmt, page, size):
     def recipe_footer(canvas, document):
         footer(canvas, document)
         canvas.setFont('Helvetica', 7)
-        canvas.drawString(document.leftMargin, 27, 'Original recipe | Google Doc')
+        canvas.drawString(document.leftMargin, 27, 'Original recipe | Google Doc' if recipe.get('docUrl') else 'Original recipe')
         canvas.linkURL(recipe['source'], (document.leftMargin, 25, document.leftMargin+48, 34), relative=0)
-        canvas.linkURL(recipe['docUrl'], (document.leftMargin+51, 25, document.leftMargin+95, 34), relative=0)
+        if recipe.get('docUrl'):
+            canvas.linkURL(recipe['docUrl'], (document.leftMargin+51, 25, document.leftMargin+95, 34), relative=0)
     doc.build(flow, onFirstPage=recipe_footer, onLaterPages=recipe_footer)
 
 def cookbook(fmt, page, size):

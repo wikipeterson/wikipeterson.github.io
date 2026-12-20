@@ -3153,6 +3153,155 @@
     }
   },
   {
+    "id": "no-knead-sicilian-pizza",
+    "title": "No-Knead Sicilian Pizza",
+    "category": "Main dishes",
+    "method": "Oven",
+    "overview": "Equipment: large bowl, 13×18-inch rimmed baking sheet, and saucepan. Rise: 12–18 hours at room temperature, or 1 hour plus 1–3 days refrigerated; then 2–4 hours in the pan. Oven: 550°F or as hot as allowed; preheat 30 minutes. Bake: about 10 minutes.",
+    "ingredients": [
+      {
+        "text": "Dough:",
+        "heading": true
+      },
+      {
+        "text": "500 g bread flour",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "12 g kosher salt",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "2 g instant yeast (about 1/2 tsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "20 g extra-virgin olive oil, plus about 40 g for the pan",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "375 g room-temperature water",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Sauce:",
+        "heading": true
+      },
+      {
+        "text": "2 Tbsp extra-virgin olive oil",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "9 medium garlic cloves, roughly chopped",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1 Tbsp dried oregano",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "2 tsp red pepper flakes",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1 (28 oz) can whole peeled tomatoes",
+        "heading": false,
+        "prepGroup": "c"
+      },
+      {
+        "text": "1 tsp sugar",
+        "heading": false,
+        "prepGroup": "c"
+      },
+      {
+        "text": "Kosher salt",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Assembly:",
+        "heading": true
+      },
+      {
+        "text": "1 lb sliced low-moisture mozzarella",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "12 oz natural-casing pepperoni, sliced about 1/8 inch thick",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "4 oz grated Pecorino Romano",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Mix dough",
+        "steps": [
+          "Whisk 500 g bread flour, 12 g kosher salt, and 2 g instant yeast in a large bowl.",
+          "Add 375 g room-temperature water and 20 g extra-virgin olive oil. Stir with a spatula or wet hand until no dry flour remains. The dough will be shaggy and sticky; do not knead. Cover tightly."
+        ]
+      },
+      {
+        "title": "Long rise",
+        "steps": [
+          "Let rise at room temperature 12–18 hours, until bubbly and more than doubled. Or let stand 1 hour, then refrigerate 1–3 days for more flavor.",
+          "Optional: during the first 2 hours, give the dough 2–3 sets of stretch-and-folds about 30 minutes apart, using wet or oiled hands."
+        ]
+      },
+      {
+        "title": "Pan the dough; make sauce while waiting",
+        "steps": [
+          "Generously oil the baking sheet with about 40 g additional olive oil. Turn dough into the pan and turn to coat.",
+          "With oiled fingers, press dough toward the corners. If it springs back, rest 20 minutes and press again.",
+          "Cover and let rise 2–4 hours (the shorter end if the dough was not refrigerated), until puffy and jiggly.",
+          "For the sauce, cook 9 roughly chopped medium garlic cloves, 1 Tbsp dried oregano, and 2 tsp red pepper flakes in 2 Tbsp olive oil about 1 minute.",
+          "Add one 28 oz can whole peeled tomatoes and crush them. Stir in 1 tsp sugar and simmer about 15 minutes. Season with kosher salt to taste."
+        ]
+      },
+      {
+        "title": "Preheat and dimple",
+        "steps": [
+          "About 30 minutes before baking, put a rack in the lower oven and heat to 550°F, or as hot as your oven allows.",
+          "Just before topping, dimple the dough with oiled fingertips, pressing it fully into the corners."
+        ]
+      },
+      {
+        "title": "Top and bake",
+        "steps": [
+          "Cover dough with 1 lb overlapping low-moisture mozzarella slices. Spoon the prepared sauce over the cheese.",
+          "Add 12 oz natural-casing pepperoni, sliced about 1/8 inch thick, and 2 oz grated Pecorino Romano. Reserve another 2 oz Pecorino.",
+          "Bake about 10 minutes, until the bottom is golden and pepperoni is crisp. Tent with foil if the top darkens too quickly.",
+          "Finish with the reserved 2 oz Pecorino Romano."
+        ]
+      }
+    ],
+    "notes": [
+      "No-knead adaptation of Sicilian Pizza. Water raised from 325 g to 375 g (65% to 75% hydration) so gluten develops during the long rest; use up to 400 g (80%) for a more open, focaccia-like crumb.",
+      "Yeast cut from 6 g to 2 g for the long rise, and salt reduced from 14 g to 12 g because the pepperoni and Pecorino are salty.",
+      "Handle the wet dough with oiled hands rather than adding flour. Make sure the pan oil reaches the corners for a crisp, fried bottom."
+    ],
+    "source": "https://www.seriouseats.com/spicy-spring-sicilian-pizza-recipe",
+    "prepGroups": {
+      "a": "Dough dry ingredients",
+      "b": "Sauce aromatics",
+      "c": "Tomatoes and sugar"
+    }
+  },
+  {
     "id": "shiitake-mushrooms",
     "title": "Shiitake Mushrooms",
     "category": "Side dishes",
