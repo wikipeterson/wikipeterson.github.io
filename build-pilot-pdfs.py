@@ -72,6 +72,7 @@ def build_recipe(recipe, fmt, page, size):
     flow.extend(KeepTogether(block) for block in stage_blocks)
     def recipe_footer(canvas, document):
         footer(canvas, document)
+        if not recipe.get('source'): return
         canvas.setFont('Helvetica', 7)
         canvas.drawString(document.leftMargin, 27, 'Original recipe | Google Doc' if recipe.get('docUrl') else 'Original recipe')
         canvas.linkURL(recipe['source'], (document.leftMargin, 25, document.leftMargin+48, 34), relative=0)

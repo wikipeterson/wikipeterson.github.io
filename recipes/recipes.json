@@ -13021,5 +13021,76 @@
     "stages": [],
     "notes": [],
     "source": "https://docs.google.com/document/d/115yFp0uaYGdqZshdgSeqgp55YKmnRWnysF_kRy8teJM/edit?usp=drivesdk"
+  },
+  {
+    "id": "pigs-in-a-blanket",
+    "title": "Pigs in a Blanket",
+    "category": "Appetizers & snacks",
+    "method": "Oven",
+    "overview": "Equipment: baking sheet, parchment paper, and small bowl for the dip. Makes 24. Prep: 15 minutes. Oven: 375°F. Bake: 12 to 15 minutes.",
+    "ingredients": [
+      {
+        "text": "1 can (8 oz) refrigerated crescent rolls",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "24 Lil' Smokies cocktail sausages",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 Tbsp butter, melted (optional)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Coarse salt, sesame seeds, or everything bagel seasoning (optional)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1/4 cup mayonnaise",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "2 Tbsp Dijon or yellow mustard",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 Tbsp honey",
+        "heading": false,
+        "prepGroup": "a"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Roll",
+        "steps": [
+          "Heat the oven to 375°F and line a baking sheet with parchment.",
+          "Pat 24 sausages very dry so the dough sticks and does not get soggy.",
+          "Unroll the crescent dough and separate it into 8 triangles. Cut each one lengthwise into 3 skinny triangles.",
+          "Set a sausage on the wide end of each triangle, roll toward the point, and place point side down on the baking sheet, about 1 inch apart."
+        ]
+      },
+      {
+        "title": "Bake and serve",
+        "steps": [
+          "Brush with 1 Tbsp melted butter and add salt, seeds, or seasoning, if using.",
+          "Bake 12 to 15 minutes, until deep golden brown and the sausages are hot.",
+          "For the optional dip, stir together 1/4 cup mayonnaise, 2 Tbsp mustard, and 1 Tbsp honey."
+        ]
+      }
+    ],
+    "notes": [
+      "A 14 oz package usually has around 40 sausages, so plan on 2 cans of dough to use them all.",
+      "Keep the dough refrigerated until you are ready to roll, because it gets sticky as it warms.",
+      "Make ahead: roll a few hours early, cover, and refrigerate. Bake just before serving, adding a minute or two if needed."
+    ],
+    "prepGroups": {
+      "a": "Honey-mustard dip (optional)"
+    }
   }
 ]
