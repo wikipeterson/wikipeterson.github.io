@@ -625,6 +625,91 @@
     }
   },
   {
+    "id": "baked-french-toast",
+    "title": "Baked French Toast",
+    "category": "Breakfast",
+    "method": "Oven",
+    "overview": "Equipment: 9×13-inch baking dish, large bowl, and small saucepan. Serves 12. Prep: 15 minutes, then refrigerate overnight. Oven: 350°F. Bake: 40 minutes, uncovered.",
+    "ingredients": [
+      {
+        "text": "1 lb loaf challah, cut into 1-inch slices",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "6 eggs",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 1/2 cups milk",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 cup half-and-half",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "2 tsp vanilla extract",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/4 tsp ground cinnamon",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/2 cup butter, plus more for the dish",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 cup brown sugar",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "3 Tbsp light corn syrup",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "Pecans for the top (optional)",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Night before: assemble",
+        "steps": [
+          "Butter a 9×13-inch baking dish and arrange the 1-inch slices of challah in the bottom.",
+          "In a large bowl, beat 6 eggs, 1 1/2 cups milk, 1 cup half-and-half, 2 tsp vanilla extract, and 1/4 tsp ground cinnamon. Pour over the bread.",
+          "Cover and refrigerate overnight."
+        ]
+      },
+      {
+        "title": "Next morning: top and bake",
+        "steps": [
+          "Heat the oven to 350°F.",
+          "In a small saucepan, heat 1/2 cup butter, 1 cup brown sugar, and 3 Tbsp light corn syrup until bubbling. Pour over the bread. Top with pecans, if using.",
+          "Bake uncovered for 40 minutes."
+        ]
+      }
+    ],
+    "notes": [
+      "Adapted from the Allrecipes original, which uses French bread, 8 eggs, and 3/4 cup butter."
+    ],
+    "source": "http://brunch.allrecipes.com/az/BkdFrnchTst.asp",
+    "prepGroups": {
+      "a": "Egg mixture",
+      "b": "Brown sugar and corn syrup"
+    }
+  },
+  {
     "id": "baked-gruyere-in-pastry",
     "title": "Baked Gruyère in Pastry",
     "category": "Appetizers & snacks",
