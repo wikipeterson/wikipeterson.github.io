@@ -7464,23 +7464,18 @@
   },
   {
     "id": "fudge",
-    "title": "Fudge",
+    "title": "Mom Mom’s Fudge",
     "category": "Desserts",
     "method": "Stovetop & prep",
-    "overview": "Prepare ingredients as listed below. Keep charcoal-marked ingredients separate and follow the order in the directions.",
+    "overview": "Equipment: deep, heavy saucepan, 8-inch square pan, and candy thermometer (optional). Makes one 8-inch pan. Cook to the soft-ball stage, 235 to 240°F. Allow time to set before cutting.",
     "ingredients": [
       {
-        "text": "1 box 10X confectioners’ sugar",
+        "text": "1 lb confectioners’ (powdered) sugar",
         "heading": false,
         "prepGroup": "a"
       },
       {
-        "text": "½ cup cocoa",
-        "heading": false,
-        "prepGroup": "a"
-      },
-      {
-        "text": "⅓ cup butter",
+        "text": "½ cup unsweetened cocoa powder",
         "heading": false,
         "prepGroup": "a"
       },
@@ -7492,35 +7487,50 @@
       {
         "text": "1 cup milk",
         "heading": false,
-        "prepGroup": "a"
+        "prepGroup": "separate"
       },
       {
-        "text": "½ tsp vanilla",
+        "text": "⅓ cup butter, plus more for the pan",
         "heading": false,
         "prepGroup": "separate"
       },
       {
-        "text": "⅔ jar marshmallow creme",
+        "text": "½ tsp vanilla extract",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "⅔ (7 oz) jar Jet-Puffed marshmallow creme",
         "heading": false,
         "prepGroup": "separate"
       }
     ],
     "stages": [
       {
-        "title": "Prepare and cook",
+        "title": "Boil",
         "steps": [
-          "Boil 1 box 10X confectioners’ sugar, ½ cup cocoa, ⅓ cup butter, ¼ tsp salt, and 1 cup milk to the soft-ball stage. Box size is unspecified.",
-          "Add ½ tsp vanilla. The source also lists ⅔ jar marshmallow creme but does not specify jar size or when to add it; confirm the missing finishing details before making this recipe."
+          "Butter an 8-inch square pan.",
+          "In a deep, heavy saucepan, whisk together 1 lb confectioners’ (10X) sugar, ½ cup cocoa, and ¼ tsp salt. Stir in 1 cup milk, then add ⅓ cup butter.",
+          "Bring to a slow boil over medium-low heat, stirring often so it does not scorch.",
+          "Keep boiling gently until the mixture is stringy and a drop forms a soft ball in cold water, 235 to 240°F."
+        ]
+      },
+      {
+        "title": "Finish and set",
+        "steps": [
+          "Remove from the heat. Stir in ½ tsp vanilla, then ⅔ jar marshmallow creme, until smooth.",
+          "Pour into the buttered pan right away. Let it set completely before cutting into squares."
         ]
       }
     ],
     "notes": [
-      "Incomplete finishing details: box and jar sizes, marshmallow-creme timing, pan size, cooling, and cutting instructions are not specified. The short original method is preserved."
+      "From Mom Mom’s handwritten recipe card.",
+      "The card does not give the marshmallow creme jar size, pan size, heat level, or cooling directions. Those details, and the thermometer range, are standard fudge practice added here."
     ],
     "source": "https://docs.google.com/document/d/0B2P2_PV0jCAtV2lWeFBTVjVucUE/edit?resourcekey=0-7qfvvKOttlx3Voj2QD1tpQ",
     "docUrl": "https://docs.google.com/document/d/1mfWjtjw6R9zAEu1MOKk89XaehRnzD9wNS9lkSNk-hCA/edit?tab=t.0",
     "prepGroups": {
-      "a": "Sugar, cocoa, butter, salt, and milk"
+      "a": "Sugar, cocoa, and salt"
     }
   },
   {
