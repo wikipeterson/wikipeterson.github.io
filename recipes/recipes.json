@@ -13158,5 +13158,123 @@
     "prepGroups": {
       "a": "Cream cheese and salsa"
     }
+  },
+  {
+    "id": "loaded-jalapeno-popper-dip",
+    "title": "Loaded Jalapeño Popper Dip",
+    "category": "Sauces & dips",
+    "method": "Oven",
+    "overview": "Equipment: skillet, mixing bowl, and 2-quart baking dish. Makes about 4 1/2 cups (16 appetizer servings). Oven: 375°F. Bake: 20 to 25 minutes, or 30 to 35 minutes from the refrigerator. Soften the cream cheese before mixing.",
+    "ingredients": [
+      {
+        "text": "8 oz thick-cut bacon, chopped",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "6 large jalapeños, seeded and diced (keep some seeds for heat)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "4 scallions, sliced, whites and greens separated",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "2 cloves garlic, minced",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "12 oz full-fat cream cheese, softened",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/2 cup full-fat sour cream",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/4 cup mayonnaise",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "8 oz extra-sharp cheddar, freshly shredded",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "4 oz Monterey Jack, freshly shredded",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1/4 cup pickled jalapeños, drained and chopped",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1/2 tsp smoked paprika",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1 cup panko",
+        "heading": false,
+        "prepGroup": "c"
+      },
+      {
+        "text": "2 Tbsp butter, melted",
+        "heading": false,
+        "prepGroup": "c"
+      },
+      {
+        "text": "1/2 cup finely grated Parmesan",
+        "heading": false,
+        "prepGroup": "c"
+      },
+      {
+        "text": "Toasted baguette, Fritos Scoops, or Ritz crackers, for serving",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Cook the bacon and peppers",
+        "steps": [
+          "Start 8 oz chopped bacon in a cold skillet over medium heat and cook until crisp, about 10 minutes. Remove the bacon and leave about 1 Tbsp of fat in the pan.",
+          "Cook the 6 diced jalapeños and the scallion whites in the bacon fat until soft and browned in spots, about 6 minutes. Add 2 cloves minced garlic for the last 30 seconds. Cool for a few minutes."
+        ]
+      },
+      {
+        "title": "Mix the dip",
+        "steps": [
+          "Heat the oven to 375°F. Beat 12 oz cream cheese, 1/2 cup sour cream, and 1/4 cup mayonnaise until smooth.",
+          "Fold in 8 oz cheddar, 4 oz Monterey Jack, 1/4 cup pickled jalapeños, 1/2 tsp smoked paprika, the cooked peppers, and half the bacon. Taste, and add salt only if needed. Spread in a 2-quart baking dish."
+        ]
+      },
+      {
+        "title": "Top, bake, and serve",
+        "steps": [
+          "Toss 1 cup panko with 2 Tbsp melted butter and 1/2 cup Parmesan. Scatter over the dip just before baking.",
+          "Bake at 375°F for 20 to 25 minutes, until bubbling at the edges and deep golden on top. Tent with foil if the crumbs brown too fast.",
+          "Rest 5 minutes, then top with the remaining bacon and the scallion greens. Serve with toasted baguette, Scoops, or Ritz."
+        ]
+      }
+    ],
+    "notes": [
+      "Make ahead: refrigerate the assembled dip, covered, for up to a day. Refrigerate the reserved bacon and keep the crumb topping separate. Add the crumbs just before baking, and bake 30 to 35 minutes, until hot in the center.",
+      "Shred the cheese yourself; bagged cheese can melt grainy.",
+      "For a milder dip, seed all the jalapeños and serve extra pickled slices on the side."
+    ],
+    "prepGroups": {
+      "a": "Cream cheese, sour cream, and mayonnaise",
+      "b": "Cheddar, Monterey Jack, pickled jalapeños, and paprika",
+      "c": "Panko, butter, and Parmesan topping"
+    }
   }
 ]
