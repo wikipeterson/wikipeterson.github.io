@@ -13418,5 +13418,94 @@
     ],
     "prepGroups": {},
     "source": "https://www.aol.com/lifestyle/candied-bacon-smokies-midwestern-tailgate-215200977.html"
+  },
+  {
+    "id": "ham-and-cheese-pinwheels",
+    "title": "Ham and Cheese Pinwheels",
+    "category": "Appetizers & snacks",
+    "method": "Oven",
+    "overview": "Equipment: 8 x 8-inch baking pan, small bowl, and serrated knife. Makes 20 to 24. Oven: 350°F. Bake: 12 to 15 minutes, or longer if the centers are still doughy.",
+    "ingredients": [
+      {
+        "text": "Cooking spray",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "All-purpose flour, for dusting",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 tube crescent dough",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "2 Tbsp Dijon mustard",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1/4 lb sliced deli ham",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "6 oz Swiss cheese, shredded",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "4 Tbsp unsalted butter, melted",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "2 Tbsp finely chopped fresh parsley",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/4 tsp garlic powder",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 tsp poppy seeds",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Fill and roll",
+        "steps": [
+          "Heat the oven to 350°F with a rack in the middle. Coat an 8 x 8-inch pan with cooking spray.",
+          "Lightly flour the counter and unroll 1 tube of dough. Press the seams closed on both sides so you have one solid sheet.",
+          "Spread 2 Tbsp Dijon over the dough, then cut it into 4 rectangles. Divide 1/4 lb ham and 6 oz Swiss among them.",
+          "Roll each rectangle up from a short side and pinch the edge shut. Slice each log into 5 or 6 rounds and set them in the pan with the spirals facing up."
+        ]
+      },
+      {
+        "title": "Top and bake",
+        "steps": [
+          "Stir together 4 Tbsp melted butter, 2 Tbsp parsley, and 1/4 tsp garlic powder. Brush over the pinwheels and finish with 1 tsp poppy seeds.",
+          "Bake 12 to 15 minutes, until golden brown. Check one from the center of the pan, and keep baking if the dough is still raw."
+        ]
+      }
+    ],
+    "notes": [
+      "For a party: double everything and use a 9 x 13-inch pan or two 8 x 8-inch pans.",
+      "For cleaner slices: chill the logs 20 to 30 minutes before cutting.",
+      "Make ahead: roll the logs a few hours early, wrap, and refrigerate. Slice and add the butter just before baking.",
+      "To share the oven with a 375°F dish: bake at 375°F, start checking at 12 minutes, and expect about 15 to 20.",
+      "Optional: for a ham-slider flavor, whisk 1 tsp each Dijon, Worcestershire, and brown sugar into the butter.",
+      "Adapted from Delish. The notes were added for this site."
+    ],
+    "source": "https://www.delish.com/cooking/recipe-ideas/a51423/ham-and-cheese-pinwheels-recipe/",
+    "prepGroups": {
+      "a": "Butter, parsley, and garlic powder topping"
+    }
   }
 ]
