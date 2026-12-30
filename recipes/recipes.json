@@ -13102,5 +13102,61 @@
     "prepGroups": {
       "a": "Honey-mustard dip (optional)"
     }
+  },
+  {
+    "id": "tailgate-dip",
+    "title": "Tailgate Dip",
+    "category": "Sauces & dips",
+    "method": "Stovetop & prep",
+    "overview": "Equipment: large skillet; slow cooker (optional) for keeping the dip warm. Brown the sausage, then melt in the cream cheese, salsa, and cheddar over low heat. Cube the cream cheese before starting.",
+    "ingredients": [
+      {
+        "text": "1 package Jimmy Dean sausage",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "8 oz cream cheese, cubed",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "12 oz salsa",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "8 oz shredded cheddar",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Scoops chips, for serving",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Brown the sausage",
+        "steps": [
+          "Brown 1 package sausage in a large skillet over medium heat, breaking it up, until no pink remains (160°F). Drain."
+        ]
+      },
+      {
+        "title": "Melt and serve",
+        "steps": [
+          "Turn the heat to low. Stir in 8 oz cubed cream cheese and 12 oz salsa until smooth.",
+          "Stir in 8 oz shredded cheddar a handful at a time until melted.",
+          "Serve warm with Scoops chips. For a tailgate, keep the dip hot in a slow cooker on warm."
+        ]
+      }
+    ],
+    "notes": [
+      "The original recipe lists ingredients only; the directions were added for this site."
+    ],
+    "prepGroups": {
+      "a": "Cream cheese and salsa"
+    }
   }
 ]
