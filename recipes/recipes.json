@@ -13370,5 +13370,53 @@
     "prepGroups": {
       "a": "Ricotta, egg, basil, and pepper"
     }
+  },
+  {
+    "id": "bacon-wrapped-smokies",
+    "title": "Bacon-Wrapped Smokies",
+    "category": "Appetizers & snacks",
+    "method": "Oven",
+    "overview": "Equipment: large rimmed baking sheet, parchment paper, and toothpicks. Makes about 30. Prep: 15 minutes. Oven: 400°F. Bake: 30 to 35 minutes.",
+    "ingredients": [
+      {
+        "text": "1 package (12 oz) Little Smokies",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 lb bacon, regular or thin cut, strips cut into thirds",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1/2 cup packed brown sugar",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Wrap",
+        "steps": [
+          "Heat the oven to 400°F and line a large rimmed baking sheet with parchment.",
+          "Pat the 12 oz Little Smokies dry. Roll a piece of bacon around each one and secure it with a toothpick.",
+          "Space them out on the baking sheet and scatter 1/2 cup brown sugar over the top."
+        ]
+      },
+      {
+        "title": "Bake and cool",
+        "steps": [
+          "Bake 30 to 35 minutes, until the bacon is crisp. Start checking at 25 minutes, since the sugar can burn.",
+          "Cool 5 to 10 minutes before serving. The glaze is extremely hot right out of the oven."
+        ]
+      }
+    ],
+    "notes": [
+      "Make ahead: assemble up to 1 day early, cover, and refrigerate. Bake just before serving.",
+      "Skip thick-cut bacon, which may not crisp before the sugar burns.",
+      "Warn guests about the toothpicks."
+    ],
+    "prepGroups": {},
+    "source": "https://www.aol.com/lifestyle/candied-bacon-smokies-midwestern-tailgate-215200977.html"
   }
 ]
