@@ -13276,5 +13276,99 @@
       "b": "Cheddar, Monterey Jack, pickled jalapeños, and paprika",
       "c": "Panko, butter, and Parmesan topping"
     }
+  },
+  {
+    "id": "baked-ziti",
+    "title": "Baked Ziti",
+    "category": "Main dishes",
+    "method": "Oven",
+    "overview": "Meatless. Equipment: large pot, mixing bowl, and deep 9×13-inch baking dish. Serves 8. Oven: 375°F. Bake: 20 minutes covered, then about 15 minutes uncovered. Rest 10 minutes.",
+    "ingredients": [
+      {
+        "text": "1 lb ziti",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "2 (24 oz) jars marinara sauce",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "15 oz whole-milk ricotta",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 large egg",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/4 cup chopped fresh basil",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/2 tsp black pepper",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 cup grated Parmesan, divided (1/2 cup for the ricotta, 1/2 cup for the top)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "16 oz low-moisture mozzarella, shredded, divided",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Olive oil, for the dish and foil",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Cook the pasta",
+        "steps": [
+          "Heat the oven to 375°F. Lightly oil a deep 9×13-inch baking dish.",
+          "Boil 1 lb ziti in well-salted water for 2 to 3 minutes less than the package's al dente time. Drain."
+        ]
+      },
+      {
+        "title": "Mix",
+        "steps": [
+          "Stir together 15 oz ricotta, 1 egg, 1/4 cup chopped basil, 1/2 tsp black pepper, and 1/2 cup Parmesan.",
+          "Set aside 1 1/2 cups of the marinara. Toss the ziti with the rest, then gently fold in the ricotta mixture, leaving some creamy pockets."
+        ]
+      },
+      {
+        "title": "Layer",
+        "steps": [
+          "Spread half the pasta in the dish and top with 8 oz mozzarella.",
+          "Add the remaining pasta, the reserved 1 1/2 cups marinara, the remaining 8 oz mozzarella, and the remaining 1/2 cup Parmesan."
+        ]
+      },
+      {
+        "title": "Bake and rest",
+        "steps": [
+          "Cover with oiled foil, oiled side down, and bake 20 minutes.",
+          "Uncover and bake about 15 minutes more, until bubbling at the edges and browned in spots.",
+          "Rest 10 minutes before serving."
+        ]
+      }
+    ],
+    "notes": [
+      "No need to heat the sauce first. Check the label, since some jarred sauces contain meat.",
+      "Make ahead: assemble, cover, and refrigerate up to 1 day. Add 10 to 15 minutes to the covered bake.",
+      "Optional vegetables: fold in sautéed mushrooms, roasted eggplant, or cooked spinach squeezed dry.",
+      "For strict vegetarians, use a Parmesan labeled vegetarian; traditional Parmesan is made with animal rennet."
+    ],
+    "prepGroups": {
+      "a": "Ricotta, egg, basil, and pepper"
+    }
   }
 ]
