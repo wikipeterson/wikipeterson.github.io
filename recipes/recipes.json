@@ -13521,5 +13521,113 @@
     "prepGroups": {
       "a": "Butter, parsley, garlic powder, Dijon, Worcestershire, and brown sugar topping"
     }
+  },
+  {
+    "id": "french-75",
+    "title": "French 75",
+    "category": "Drinks",
+    "method": "Stovetop & prep",
+    "overview": "Equipment: cocktail shaker and ice for one drink, or a pitcher for a batch, plus Champagne flutes or coupes. Makes 1 drink, or 8 as a batch. Chill the batch mix at least 3 to 4 hours before serving.",
+    "ingredients": [
+      {
+        "text": "For one drink",
+        "heading": true,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 oz London dry gin",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/2 oz fresh lemon juice",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1/2 oz simple syrup (1:1)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "3 oz brut Champagne or other dry sparkling wine, chilled",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "1 lemon twist",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "For a batch of 8",
+        "heading": true,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "8 oz (1 cup) London dry gin",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "4 oz (1/2 cup) fresh lemon juice, from 3 to 4 lemons",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "4 oz (1/2 cup) simple syrup (1:1)",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "4 oz (1/2 cup) cold water",
+        "heading": false,
+        "prepGroup": "b"
+      },
+      {
+        "text": "1 bottle (750 ml) brut sparkling wine, well chilled",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "8 lemon twists, peeled before juicing the lemons",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Make one drink",
+        "steps": [
+          "Put the glass in the freezer for about 5 minutes.",
+          "Shake 1 oz gin, 1/2 oz lemon juice, and 1/2 oz simple syrup hard with ice until well chilled, about 15 seconds.",
+          "Strain into the chilled glass and slowly top with 3 oz sparkling wine. Twist the lemon peel over the drink and drop it in."
+        ]
+      },
+      {
+        "title": "Or mix a batch of 8",
+        "steps": [
+          "Stir together 1 cup gin, 1/2 cup lemon juice, 1/2 cup simple syrup, and 1/2 cup cold water in a pitcher. Leave out the sparkling wine.",
+          "Refrigerate at least 3 to 4 hours, until very cold."
+        ]
+      },
+      {
+        "title": "Serve the batch",
+        "steps": [
+          "Stir the mix and pour 2 1/2 oz into each glass. Top each with 3 oz sparkling wine and add a lemon twist."
+        ]
+      }
+    ],
+    "notes": [
+      "The water in the batch replaces the ice that melts during shaking, so the batch needs no shaking.",
+      "Don't add the wine to the pitcher early, or it will go flat.",
+      "Simple syrup is 1:1 sugar to water: stir 1/2 cup sugar into 1/2 cup hot water until dissolved, then cool. This makes a little more than one batch needs.",
+      "For 16 drinks: double the batch.",
+      "For a drier single drink: cut the syrup to 1/4 oz."
+    ],
+    "prepGroups": {
+      "a": "One-drink cocktail mixture",
+      "b": "Batch mixture for 8"
+    }
   }
 ]
