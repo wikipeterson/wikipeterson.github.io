@@ -13634,5 +13634,121 @@
       "a": "One-drink cocktail mixture",
       "b": "Batch mixture for 8"
     }
+  },
+  {
+    "id": "food-processor-pretzel-bites",
+    "title": "Food Processor Pretzel Bites",
+    "category": "Appetizers & snacks",
+    "method": "Oven",
+    "overview": "Equipment: food processor (11-cup or larger), large pot, slotted spoon, and rimmed baking sheets lined with silicone mats or lightly greased parchment. Serves 8. Total: about 2 hours, 40–45 minutes of it hands-on. Rise: 60–75 minutes. Oven: 450°F. Bake: 10–13 minutes.",
+    "ingredients": [
+      {
+        "text": "Dough:",
+        "heading": true
+      },
+      {
+        "text": "438 g bread flour (about 3 cups + 2 Tbsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "7 g instant yeast (1 packet, 2 1/4 tsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "30 g brown sugar (2 Tbsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "5 g salt (1 tsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "248 g cool water, 65–70°F (about 1 cup + 2 tsp)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "28 g butter (2 Tbsp), melted",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Water bath:",
+        "heading": true
+      },
+      {
+        "text": "960 g water (4 cups)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "30 g baking soda (2 Tbsp)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Topping:",
+        "heading": true
+      },
+      {
+        "text": "1–2 tsp coarse pretzel salt or sea salt",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "28 g butter (2 Tbsp), melted",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Mix and knead",
+        "steps": [
+          "Pulse 438 g bread flour, 7 g instant yeast, 30 g brown sugar, and 5 g salt in the food processor to combine.",
+          "With the machine running, pour in 248 g cool water and 28 g melted butter. Once a ball forms, process about 30 seconds more. Stop if the motor strains or the dough feels hot; aim for dough under about 80°F.",
+          "Knead by hand for a few turns, until smooth. The dough should be fairly stiff and barely tacky. If it is dry, work in water 1 tsp at a time."
+        ]
+      },
+      {
+        "title": "Rise",
+        "steps": [
+          "Cover and let rise in a warm spot until doubled, 60–75 minutes. Go by the size, not the clock.",
+          "About 20 minutes before the rise is done, heat the oven to 450°F. Bring 960 g water and 30 g baking soda to a boil in a large pot; add the baking soda before the water is hot, since it foams."
+        ]
+      },
+      {
+        "title": "Shape",
+        "steps": [
+          "Punch down the dough and divide it into 3 pieces. Roll each into a rope 20–22 inches long, then cut into 1-inch pieces."
+        ]
+      },
+      {
+        "title": "Boil and bake",
+        "steps": [
+          "Boil in batches for 15–20 seconds. Lift out with a slotted spoon and arrange on the lined baking sheets.",
+          "Sprinkle with 1–2 tsp coarse salt while still damp.",
+          "Bake 10–13 minutes, until golden brown.",
+          "Toss with 28 g melted butter and serve warm."
+        ]
+      }
+    ],
+    "notes": [
+      "Yeast adaptation of a sourdough recipe: the 175 g of starter is replaced with yeast plus about 88 g each of flour and water. The yeast and food processor directions are not from the source.",
+      "Smaller food processor: mix the dough in two batches.",
+      "Active dry yeast: foam it for 5–10 minutes in 1/4 cup of the water, warmed to 100°F. Keep the rest of the water cool and pour both in together.",
+      "Stand mixer: use 100°F water and knead with the dough hook on low for 5–7 minutes.",
+      "All-purpose flour: start with 20–25 g less water.",
+      "Make ahead: wait to add the salt and butter until serving, since early salt can make the bites soggy. Freeze unsalted for up to 3 months; thaw and reheat at 350°F.",
+      "Cinnamon sugar: skip the salt. Toss the warm bites in 4 Tbsp melted butter, then in 1/2 cup sugar mixed with 1/2 tsp cinnamon."
+    ],
+    "prepGroups": {
+      "a": "Dough dry ingredients"
+    },
+    "source": "https://countryroadssourdough.com/sourdough-pretzel-bites/"
   }
 ]
