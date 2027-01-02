@@ -6485,6 +6485,105 @@
     }
   },
   {
+    "id": "no-knead-sourdough-bread",
+    "title": "No-Knead Sourdough Bread",
+    "category": "Breads",
+    "method": "Oven",
+    "overview": "Equipment: kitchen scale, large bowl, parchment paper, and a covered Dutch oven. Makes 1 loaf. Feed the starter 4–8 hours before mixing. First rise: about 12 hours in a mid-60s°F kitchen. Second rise: 1½–2 hours. Bake at 450°F: 30 minutes covered, then 15 minutes uncovered.",
+    "ingredients": [
+      {
+        "text": "Starter feed (skip if your starter is already active):",
+        "heading": true
+      },
+      {
+        "text": "50 g sourdough starter",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "50 g flour",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "50 g lukewarm water",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Dough:",
+        "heading": true
+      },
+      {
+        "text": "360 g flour, preferably bread flour, plus extra for dusting",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "1 heaping tsp salt (about 8 g)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "80 g active sourdough starter, doubled and bubbly",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "280 g lukewarm water",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Feed the starter",
+        "steps": [
+          "If your starter is not already active, mix 50 g starter, 50 g flour, and 50 g lukewarm water in a jar. Cover loosely and keep warm until doubled and bubbly, 4–8 hours."
+        ]
+      },
+      {
+        "title": "Mix",
+        "steps": [
+          "Stir 80 g active starter into 280 g lukewarm water in a large bowl.",
+          "Add 360 g flour and 1 heaping tsp salt (about 8 g). Mix with a fork just until no dry flour is left.",
+          "Optional: after 30 minutes, fold the dough over itself from all four sides for a taller loaf."
+        ]
+      },
+      {
+        "title": "First rise",
+        "steps": [
+          "Cover and leave at room temperature for about 12 hours, until 50–75% bigger, bubbly, and jiggly. Go by the look of the dough, not the clock."
+        ]
+      },
+      {
+        "title": "Shape and rise again",
+        "steps": [
+          "With wet hands, scoop out the dough, fold it a few times, and shape it into a ball.",
+          "Set it on parchment paper and sprinkle flour on top.",
+          "Cover with a cloth and let rise 1½–2 hours, until a floured poke springs back slowly.",
+          "For the last 30–45 minutes of the rise, heat the covered pot in the oven at 450°F."
+        ]
+      },
+      {
+        "title": "Bake",
+        "steps": [
+          "Slash the top of the dough. Lift it by the parchment into the hot pot and cover.",
+          "Bake 30 minutes covered, then remove the lid and bake 15 minutes more.",
+          "Cool completely before slicing."
+        ]
+      }
+    ],
+    "notes": [
+      "Sourdough adaptation of No-Knead Bread. The 80 g starter replaces the ¼ tsp yeast and supplies 40 g flour and 40 g water, so the dough stays at 80% hydration.",
+      "Warm kitchen, 70°F or above: use 40 g starter, 380 g flour, and 300 g water, and check the dough at 8 hours.",
+      "Save the leftover starter. Feed it equal weights of flour and water, leave it out for an hour, then refrigerate. Feed it about once a week."
+    ],
+    "prepGroups": {
+      "a": "Flour and salt"
+    }
+  },
+  {
     "id": "breakfast-sausage-casserole",
     "title": "Breakfast Sausage Casserole",
     "category": "Breakfast",
