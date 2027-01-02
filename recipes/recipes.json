@@ -13751,5 +13751,145 @@
       "a": "Dough dry ingredients"
     },
     "source": "https://countryroadssourdough.com/sourdough-pretzel-bites/"
+  },
+  {
+    "id": "sourdough-pretzel-bites",
+    "title": "Sourdough Pretzel Bites",
+    "category": "Appetizers & snacks",
+    "method": "Oven",
+    "overview": "Equipment: kitchen scale, stand mixer with dough hook (or knead by hand), large pot, slotted spoon, and a rimmed half sheet pan lined with a silicone mat or lightly greased parchment. Serves 8. Total: about 4 1/2 hours with active starter, mostly rising; add 3–4 hours if the starter needs feeding. Rise: about 4 hours at 80°F. Oven: 450°F. Bake: 10–13 minutes.",
+    "ingredients": [
+      {
+        "text": "Starter feed (skip if your starter is already active):",
+        "heading": true
+      },
+      {
+        "text": "60 g sourdough starter (1/4 cup)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "60 g all-purpose or bread flour (scant 1/2 cup)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "60 g warm water (1/4 cup)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Dough:",
+        "heading": true
+      },
+      {
+        "text": "350 g bread flour (2 1/2 cups)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "30 g brown sugar (2 Tbsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "5 g salt (1 tsp)",
+        "heading": false,
+        "prepGroup": "a"
+      },
+      {
+        "text": "175 g active sourdough starter (3/4 cup)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "160 g water, 100°F (2/3 cup)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "28 g butter (2 Tbsp), melted",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Water bath:",
+        "heading": true
+      },
+      {
+        "text": "960 g water (4 cups)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "30 g baking soda (2 Tbsp)",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "Topping:",
+        "heading": true
+      },
+      {
+        "text": "1–2 tsp coarse pretzel salt or sea salt",
+        "heading": false,
+        "prepGroup": "separate"
+      },
+      {
+        "text": "28 g butter (2 Tbsp), melted",
+        "heading": false,
+        "prepGroup": "separate"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Feed the starter",
+        "steps": [
+          "If your starter is not already bubbly and doubled, mix 60 g starter, 60 g flour, and 60 g warm water. Cover and keep at 77–80°F until doubled, 3–4 hours."
+        ]
+      },
+      {
+        "title": "Mix and knead",
+        "steps": [
+          "Combine 350 g bread flour, 30 g brown sugar, 5 g salt, 175 g active starter, 160 g warm water, and 28 g melted butter in the mixer bowl.",
+          "Knead with the dough hook on low for 3–5 minutes, or knead by hand, until soft and smooth."
+        ]
+      },
+      {
+        "title": "Rise",
+        "steps": [
+          "Cover and let rise until doubled, about 4 hours at 80°F. A cooler kitchen takes longer. Go by the size, not the clock; a straight-sided container makes it easy to judge.",
+          "About 20 minutes before the rise is done, heat the oven to 450°F. Bring 960 g water and 30 g baking soda to a boil in a large pot; add the baking soda before the water is hot, since it foams."
+        ]
+      },
+      {
+        "title": "Shape",
+        "steps": [
+          "Punch down the dough and divide it into 3 pieces. Roll each into a rope 20–22 inches long, then cut into 1-inch pieces."
+        ]
+      },
+      {
+        "title": "Boil and bake",
+        "steps": [
+          "Boil in batches for 15–20 seconds. Lift out with a slotted spoon, drain, and arrange on the lined baking sheet.",
+          "Sprinkle with 1–2 tsp coarse salt while still damp.",
+          "Bake 10–13 minutes, until golden brown.",
+          "Toss with 28 g melted butter and serve warm."
+        ]
+      }
+    ],
+    "notes": [
+      "Pale or dense bites usually mean the dough had not doubled or had risen too long.",
+      "Overnight: let the dough rise at a cool room temperature, 68–70°F, and bake the next day. This also gives more sourdough tang.",
+      "Refrigerate: risen or shaped dough keeps up to 12 hours, or up to 18 hours if it had not fully risen.",
+      "All-purpose flour: start with 20–25 g less water.",
+      "Make ahead: wait to add the salt and butter until serving, since early salt can make the bites soggy. Freeze unsalted for up to 3 months; thaw and reheat at 350°F.",
+      "Cinnamon sugar: skip the salt. Toss the warm bites in 4 Tbsp melted butter, then in 1/2 cup sugar mixed with 1/2 tsp cinnamon.",
+      "No time for sourdough? See Food Processor Pretzel Bites, the yeast version, about 2 hours."
+    ],
+    "prepGroups": {
+      "a": "Dough dry ingredients"
+    },
+    "source": "https://countryroadssourdough.com/sourdough-pretzel-bites/"
   }
 ]
